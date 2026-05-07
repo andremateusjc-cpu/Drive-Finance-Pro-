@@ -1,0 +1,3177 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Finance Pro</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <!-- Firebase SDK and Configuration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    
+    const firebaseConfig = {
+      apiKey: "AIz*****98",
+      authDomain: "driver-finance-pro-a89e9.firebaseapp.com",
+      projectId: "driver-finance-pro-a89e9",
+      storageBucket: "driver-finance-pro-a89e9.firebasestorage.app",
+      messagingSenderId: "542202145878",
+      appId: "1:542202145878:web:927847e4653937a2a81ff7"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    console.log("Firebase inicializado com sucesso!");
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}
+html,body{height:100%;overflow:hidden;background:#020617}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#334155;border-radius:8px}
+.app-shell{height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden;background:#020617}
+.app-content{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:80px;background:#020617;min-height:100%}
+.nav-bar{position:fixed;bottom:0;left:0;right:0;z-index:50}
+.card-g{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);border:1px solid #1e293b;border-radius:16px;padding:16px}
+.card-accent{background:linear-gradient(135deg,#059669 0%,#10b981 100%);border-radius:16px;padding:16px}
+.btn-primary{background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-primary:hover{transform:scale(1.02);box-shadow:0 4px 20px rgba(16,185,129,.3)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-secondary{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:10px 20px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-weight:600;cursor:pointer}
+.input-f{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 14px;color:#e2e8f0;width:100%;font-size:14px;outline:none;transition:border .2s}
+.input-f:focus{border-color:#10b981}
+.input-f::placeholder{color:#475569}
+select.input-f{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.tab-active{color:#10b981;border-bottom:2px solid #10b981}
+.fade-in{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 10px rgba(16,185,129,.3)}50%{box-shadow:0 0 25px rgba(16,185,129,.5)}}
+.pulse-g{animation:pulse-glow 2s infinite}
+.progress-bar{height:8px;background:#1e293b;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#059669,#10b981);border-radius:8px;transition:width .5s ease}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modal-content{background:#0f172a;border:1px solid #1e293b;border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:85%;overflow-y:auto;padding:24px;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:200;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:500;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.fuel-gauge{width:60px;height:100px;border:3px solid #334155;border-radius:4px 4px 8px 8px;position:relative;overflow:hidden}
+.fuel-level{position:absolute;bottom:0;left:0;right:0;transition:height .8s ease;border-radius:0 0 4px 4px}
+.wear-bar{height:6px;border-radius:6px;overflow:hidden;background:#1e293b}
+.wear-fill{height:100%;border-radius:6px;transition:width .5s}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 8px;transition:all .2s;color:#64748b;font-size:10px;font-weight:500}
+.nav-item.active{color:#10b981}
+.badge{background:#ef4444;color:#fff;font-size:9px;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;position:absolute;top:-4px;right:-4px}
+.chart-bar{transition:height .5s ease;border-radius:4px 4px 0 0}
+.confirm-inline{background:#1e293b;border:1px solid #ef4444;border-radius:12px;padding:12px;margin-top:8px}
+</style>
+  <script>
+tailwind.config={theme:{extend:{colors:{emerald:{50:'#ecfdf5',500:'#10b981',600:'#059669',700:'#047857'},slate:{800:'#1e293b',900:'#0f172a',950:'#020617'}}}}}
+</script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-slate-950 text-slate-200">
+  <div id="app" class="app-shell">
+   <!-- MAIN CONTENT -->
+   <div id="main-content" class="app-content" style="background:#020617">
+    <div id="page-container" class="max-w-md mx-auto w-full"></div>
+   </div><!-- BOTTOM NAV -->
+   <div id="nav-bar" class="nav-bar" style="background:linear-gradient(180deg,transparent,#0f172a 20%);padding:8px 0 12px;display:none">
+    <div class="max-w-md mx-auto flex justify-around items-center">
+     <div class="nav-item active" data-nav="dashboard" onclick="navigate('dashboard')">
+      <i data-lucide="layout-dashboard" style="width:22px;height:22px"></i> <span>Início</span>
+     </div>
+     <div class="nav-item" data-nav="vehicles" onclick="navigate('vehicles')">
+      <i data-lucide="car" style="width:22px;height:22px"></i> <span>Veículos</span>
+     </div>
+     <div class="nav-item" data-nav="revenue" onclick="navigate('revenue')">
+      <i data-lucide="trending-up" style="width:22px;height:22px"></i> <span>Receitas</span>
+     </div>
+     <div class="nav-item" data-nav="expenses" onclick="navigate('expenses')">
+      <i data-lucide="receipt" style="width:22px;height:22px"></i> <span>Despesas</span>
+     </div>
+     <div class="nav-item" data-nav="trips" onclick="navigate('trips')">
+      <i data-lucide="map" style="width:22px;height:22px"></i> <span>Viagens</span>
+     </div>
+     <div class="nav-item" data-nav="more" onclick="navigate('more')">
+      <i data-lucide="menu" style="width:22px;height:22px"></i> <span>Mais</span>
+     </div>
+    </div>
+   </div>
+  </div><!-- TOAST -->
+  <div id="toast-container"></div><!-- MODAL -->
+  <div id="modal-container"></div>
+  <script>
+// ===== STATE =====
+let allData = [];
+let currentPage = 'dashboard';
+let activeWorkday = null;
+let currentVehicleId = null;
+let currentUser = null;
+const USER_STORAGE_KEY = 'driver_finance_current_user';
+
+const defaultConfig = {
+  app_title: 'Driver Finance Pro',
+  dashboard_greeting: 'Olá, Motorista!',
+  bg_color: '#020617',
+  surface_color: '#0f172a',
+  text_color: '#e2e8f0',
+  primary_color: '#10b981',
+  secondary_color: '#1e293b'
+};
+
+// ===== HELPERS =====
+const fmt = v => 'R$ ' + (v||0).toFixed(2).replace('.',',');
+const today = () => new Date().toISOString().split('T')[0];
+const currentMonth = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; };
+const daysLeftInMonth = () => { const d=new Date(), last=new Date(d.getFullYear(),d.getMonth()+1,0); return last.getDate()-d.getDate(); };
+const byType = t => allData.filter(r=>r.type===t);
+const monthRecords = (t,m) => byType(t).filter(r=>(r.month||'')===m||(r.date||'').startsWith(m));
+
+function showToast(msg, type='success') {
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast';
+  t.style.background=type==='error'?'#dc2626':'#059669';
+  t.style.color='#fff';
+  t.textContent=msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+function showModal(html) {
+  const mc = document.getElementById('modal-container');
+  if(!mc) return;
+  mc.innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal-content">${html}</div></div>`;
+  try{lucide.createIcons();}catch(e){console.error('Lucide error:',e);}
+}
+function closeModal() { 
+  const mc = document.getElementById('modal-container');
+  if(mc) mc.innerHTML='';
+}
+
+// ===== NAV =====
+function navigate(page) {
+  currentPage=page;
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.toggle('active',n.dataset.nav===page);
+  });
+  renderPage();
+}
+
+function renderPage() {
+  const c=document.getElementById('page-container');
+  const navBar = document.getElementById('nav-bar');
+  const mainContent = document.getElementById('main-content');
+  
+  if(!mainContent) {
+    console.error('main-content not found');
+    return;
+  }
+  
+  mainContent.style.background='#020617';
+  
+  if(!currentUser){
+    c.innerHTML=renderLogin();
+    navBar.style.display='none';
+    try{lucide.createIcons();}catch(e){console.error('Lucide error:',e);}
+    return;
+  }
+  
+  navBar.style.display='block';
+  
+  try{
+    switch(currentPage) {
+      case 'dashboard': c.innerHTML=renderDashboard(); break;
+      case 'vehicles': c.innerHTML=renderVehicles(); break;
+      case 'revenue': c.innerHTML=renderRevenue(); break;
+      case 'expenses': c.innerHTML=renderExpenses(); break;
+      case 'trips': c.innerHTML=renderTrips(); break;
+      case 'more': c.innerHTML=renderMore(); break;
+      case 'fuel': c.innerHTML=renderFuel(); break;
+      case 'reports': c.innerHTML=renderReports(); break;
+      case 'maintenance': c.innerHTML=renderMaintenance(); break;
+      case 'reminders': c.innerHTML=renderReminders(); break;
+      case 'history': c.innerHTML=renderHistory(); break;
+      default: c.innerHTML=renderDashboard(); break;
+    }
+  }catch(e){
+    console.error('Render error:',e);
+    c.innerHTML='<div class="card-g text-center p-4"><p>Erro ao carregar página</p></div>';
+  }
+  
+  try{lucide.createIcons();}catch(e){console.error('Lucide error:',e);}
+  setupPageEvents();
+}
+
+// ===== LOGIN / AUTH =====
+function renderLogin() {
+  return `<div class="fade-in min-h-full w-full flex flex-col items-center justify-center px-4" style="background:linear-gradient(135deg,#020617,#0f172a)">
+    <!-- Login Container -->
+    <div class="w-full max-w-sm">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background:linear-gradient(135deg,#059669,#10b981)">
+          <i data-lucide="car" style="width:32px;height:32px;color:#fff"></i>
+        </div>
+        <h1 class="text-2xl font-bold" style="color:#10b981">Driver Finance Pro</h1>
+        <p class="text-sm text-slate-400 mt-2">Gestão de Frota Veicular</p>
+      </div>
+
+      <!-- Login Form -->
+      <div class="card-g space-y-4 mb-6">
+        <h2 class="text-lg font-bold text-center">Entrar na Conta</h2>
+        
+        <div>
+          <label for="login-email" class="text-xs text-slate-400 block mb-2">E-mail <span style="color:#ef4444">*</span></label>
+          <input type="email" id="login-email" class="input-f" placeholder="seu@email.com" autocomplete="email">
+        </div>
+
+        <div>
+          <label for="login-password" class="text-xs text-slate-400 block mb-2">Senha <span style="color:#ef4444">*</span></label>
+          <input type="password" id="login-password" class="input-f" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button onclick="handleLogin()" class="btn-primary w-full py-3 text-center font-semibold">
+          <i data-lucide="log-in" style="width:16px;height:16px;display:inline;margin-right:8px;vertical-align:middle"></i> Entrar
+        </button>
+
+        <div class="text-center pt-4 border-t border-slate-700">
+          <p class="text-sm text-slate-400">Não tem conta? <button onclick="openSignupModal()" class="text-emerald-500 hover:text-emerald-400 font-bold">Criar nova</button></p>
+        </div>
+      </div>
+
+
+    </div>
+  </div>`;
+}
+
+function handleLogin() {
+  const email = document.getElementById('login-email')?.value?.trim() || '';
+  const password = document.getElementById('login-password')?.value || '';
+
+  if(!email || !password) {
+    showToast('Preencha todos os campos','error');
+    return;
+  }
+
+  if(!email.includes('@')) {
+    showToast('E-mail inválido','error');
+    return;
+  }
+
+  // Save user locally
+  const user = {
+    email: email,
+    createdAt: new Date().toISOString()
+  };
+
+  localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+  currentUser = user;
+  currentPage = 'dashboard';
+  
+  showToast(`✅ Bem-vindo, ${email.split('@')[0]}!`);
+  renderPage();
+}
+
+function openSignupModal() {
+  showModal(`<h3 class="text-lg font-bold mb-4">📝 Criar Nova Conta</h3>
+    <div class="space-y-3">
+      <div>
+        <label for="signup-email" class="text-xs text-slate-400 block mb-2">E-mail <span style="color:#ef4444">*</span></label>
+        <input type="email" id="signup-email" class="input-f" placeholder="seu@email.com" autocomplete="email">
+      </div>
+
+      <div>
+        <label for="signup-password" class="text-xs text-slate-400 block mb-2">Senha <span style="color:#ef4444">*</span></label>
+        <input type="password" id="signup-password" class="input-f" placeholder="••••••••" autocomplete="new-password">
+      </div>
+
+      <div>
+        <label for="signup-password-confirm" class="text-xs text-slate-400 block mb-2">Confirmar Senha <span style="color:#ef4444">*</span></label>
+        <input type="password" id="signup-password-confirm" class="input-f" placeholder="••••••••" autocomplete="new-password">
+      </div>
+
+      <button onclick="handleSignup()" class="btn-primary w-full py-2 text-center font-semibold">✅ Criar Conta</button>
+      <button onclick="closeModal()" class="btn-secondary w-full py-2 text-center font-semibold">❌ Cancelar</button>
+    </div>`);
+}
+
+function handleSignup() {
+  const email = document.getElementById('signup-email')?.value?.trim() || '';
+  const password = document.getElementById('signup-password')?.value || '';
+  const passwordConfirm = document.getElementById('signup-password-confirm')?.value || '';
+
+  if(!email || !password || !passwordConfirm) {
+    showToast('Preencha todos os campos','error');
+    return;
+  }
+
+  if(!email.includes('@')) {
+    showToast('E-mail inválido','error');
+    return;
+  }
+
+  if(password.length < 4) {
+    showToast('Senha deve ter pelo menos 4 caracteres','error');
+    return;
+  }
+
+  if(password !== passwordConfirm) {
+    showToast('Senhas não coincidem','error');
+    return;
+  }
+
+  // Save new user
+  const user = {
+    email: email,
+    createdAt: new Date().toISOString()
+  };
+
+  localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+  
+  closeModal();
+  showToast('✅ Conta criada com sucesso!');
+  
+  // Wait a moment then auto-login
+  setTimeout(() => {
+    currentUser = user;
+    currentPage = 'dashboard';
+    renderPage();
+    showToast(`Bem-vindo, ${email.split('@')[0]}!`);
+  }, 500);
+}
+
+function logout() {
+  // Clear all user data
+  localStorage.removeItem(USER_STORAGE_KEY);
+  localStorage.removeItem(TRIP_STORAGE_KEY);
+  
+  // Reset state
+  currentUser = null;
+  currentPage = 'dashboard';
+  activeTrip = null;
+  if(tripTimer) clearInterval(tripTimer);
+  if(tripAutoSaveTimer) clearInterval(tripAutoSaveTimer);
+  tripTimer = null;
+  tripAutoSaveTimer = null;
+  tripStartTime = null;
+  
+  // Clear modal and toast
+  closeModal();
+  document.getElementById('toast-container').innerHTML = '';
+  
+  // Render login page
+  renderPage();
+  showToast('✅ Desconectado com sucesso');
+}
+
+// ===== LOGIN / AUTH =====
+function renderDashboard() {
+  const cfg = window.elementSdk?.config || defaultConfig;
+  const m = currentMonth();
+  
+  // Get today's date in DD/MM/YYYY format
+  const today_obj = new Date();
+  const todayFormatted = `${String(today_obj.getDate()).padStart(2, '0')}/${String(today_obj.getMonth() + 1).padStart(2, '0')}/${today_obj.getFullYear()}`;
+  
+  // Get current month and year (from system, NOT from saved date)
+  const currentYear = new Date().getFullYear();
+  const currentMonthNum = new Date().getMonth() + 1;
+  
+  const goalRec = byType('goal').find(r=>r.month===m);
+  const goal = goalRec ? goalRec.monthly_goal||0 : 0;
+  
+  // Filter revenues: ONLY current month AND year using dia/mes/ano fields (safe from timezone issues)
+  const revenues = byType('revenue').filter(r => {
+    if(r.mes !== undefined && r.ano !== undefined) {
+      return r.mes === currentMonthNum && r.ano === currentYear;
+    }
+    // Fallback for old records without mes/ano fields
+    const rMonth = r.month || r.date?.substring(0, 7);
+    return rMonth === m;
+  });
+  const earned = revenues.reduce((s,r)=>s+(r.value||0),0);
+  
+  // Filter expenses: ONLY current month AND year using dia/mes/ano fields
+  const expenses = byType('expense').filter(r => {
+    if(r.mes !== undefined && r.ano !== undefined) {
+      return r.mes === currentMonthNum && r.ano === currentYear;
+    }
+    // Fallback for old records without mes/ano fields
+    const rMonth = r.month || r.date?.substring(0, 7);
+    return rMonth === m;
+  });
+  const totalExp = expenses.reduce((s,r)=>s+(r.value||0),0);
+  const profit = earned - totalExp;
+  const dLeft = daysLeftInMonth()||1;
+  
+  // Calculate daily goal correctly: remaining value / remaining days
+  const remaining = Math.max(0, goal - earned);
+  const dailyGoal = goal > 0 && remaining > 0 ? (remaining / dLeft) : 0;
+  const progress = goal>0 ? Math.min((earned/goal)*100,100) : 0;
+
+  // Today's workday
+  const wd = byType('workday').find(r=>r.date===today()&&r.status==='active');
+  activeWorkday = wd||null;
+
+  // Today stats
+  const todayRevs = revenues.filter(r=>r.date===today());
+  const todayEarned = todayRevs.reduce((s,r)=>s+(r.value||0),0);
+  
+  // Daily goal personalized
+  const dailyGoalPersonalRec = byType('daily_goal').find(r=>r.date===today());
+  const dailyGoalPersonalized = dailyGoalPersonalRec ? dailyGoalPersonalRec.value : 0;
+  
+  const metToday = todayEarned >= dailyGoal && dailyGoal > 0;
+
+  return `<div class="fade-in p-4 space-y-4">
+    <!-- Today's Date Display -->
+    <div class="card-g text-center py-2 mb-2">
+      <p class="text-xs text-slate-400">Hoje:</p>
+      <p class="text-sm font-bold text-emerald-500">${todayFormatted}</p>
+    </div>
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-slate-400 text-sm">${cfg.dashboard_greeting||defaultConfig.dashboard_greeting}</p>
+        <h1 class="text-xl font-bold" style="color:${cfg.primary_color||defaultConfig.primary_color}">${cfg.app_title||defaultConfig.app_title}</h1>
+      </div>
+      <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:${cfg.primary_color||defaultConfig.primary_color}">
+        <i data-lucide="user" style="width:20px;height:20px;color:#fff"></i>
+      </div>
+    </div>
+
+    <!-- Meta Mensal -->
+    <div class="card-accent">
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <p class="text-emerald-100 text-xs font-medium">Meta Mensal</p>
+          <p class="text-2xl font-bold text-white">${fmt(goal)}</p>
+          <p class="text-sm text-emerald-100 mt-1">Restante: <span class="font-bold">${fmt(remaining)}</span></p>
+        </div>
+        <button onclick="openGoalModal()" class="text-emerald-100 bg-white/20 rounded-lg px-3 py-1 text-xs font-medium">
+          ${goal>0?'Editar':'Definir'} Meta
+        </button>
+      </div>
+      <div class="progress-bar" style="background:rgba(255,255,255,.2)">
+        <div class="progress-fill" style="width:${progress}%;background:rgba(255,255,255,.9)"></div>
+      </div>
+      <div class="flex justify-between mt-2 text-xs text-emerald-100">
+        <span>Ganho: ${fmt(earned)}</span>
+        <span>${progress.toFixed(0)}%</span>
+      </div>
+    </div>
+
+    <!-- Meta Diária -->
+    <div class="card-g">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-3xl">${metToday&&dailyGoal>0?'😉':dailyGoal>0?'😔':'🎯'}</span>
+        <div class="flex-1">
+          <p class="text-sm font-semibold">${metToday&&dailyGoal>0?'Meta batida hoje!':dailyGoal>0?'Meta não atingida':'Defina sua meta'}</p>
+          <p class="text-xs text-slate-400">${metToday&&dailyGoal>0?'Ótimo trabalho! Continue assim 🚀':dailyGoal>0?'Falta pouco, você consegue 💪':'Configure sua meta mensal'}</p>
+        </div>
+      </div>
+      
+      ${dailyGoal>0?`
+      <!-- Meta diária baseada na meta mensal (valor restante / dias restantes) -->
+      <div class="mb-4">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs text-slate-400">Meta calculada para hoje</span>
+          <span class="text-xs font-bold text-emerald-500">${fmt(Math.max(0, (goal - earned) / dLeft))}</span>
+        </div>
+        <div class="progress-bar" style="background:rgba(16,185,129,.2)">
+          <div class="progress-fill" style="width:${Math.min((todayEarned/dailyGoal)*100,100)}%;background:linear-gradient(90deg,#059669,#10b981)"></div>
+        </div>
+        <div class="flex justify-between mt-1 text-xs text-slate-400">
+          <span>${fmt(todayEarned)}</span>
+          <span>${Math.min(Math.round((todayEarned/dailyGoal)*100),100)}%</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Baseado em: ${fmt(remaining)} restante ÷ ${dLeft} dias</p>
+      </div>
+      
+      <!-- Meta diária personalizada -->
+      <div class="mb-4">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs text-slate-400">Minha meta personalizada</span>
+          <span class="text-xs font-bold text-blue-400">${dailyGoalPersonalized>0?fmt(dailyGoalPersonalized):'--'}</span>
+        </div>
+        <div class="progress-bar" style="background:rgba(59,130,246,.2)">
+          <div class="progress-fill" style="width:${dailyGoalPersonalized>0?Math.min((todayEarned/dailyGoalPersonalized)*100,100):0}%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div>
+        </div>
+        <div class="flex justify-between mt-1 text-xs text-slate-400">
+          <span>${fmt(todayEarned)}</span>
+          <span>${dailyGoalPersonalized>0?Math.min(Math.round((todayEarned/dailyGoalPersonalized)*100),100):'0'}%</span>
+        </div>
+      </div>
+      `:''}
+      
+      <button onclick="openDailyGoalModal()" class="btn-secondary w-full text-center text-sm">📍 ${dailyGoal>0?'Editar':'Definir'} Meta do Dia</button>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-3 gap-3">
+      <div class="card-g text-center">
+        <p class="text-xs text-slate-400">Receitas</p>
+        <p class="text-sm font-bold text-emerald-500">${fmt(earned)}</p>
+      </div>
+      <div class="card-g text-center">
+        <p class="text-xs text-slate-400">Despesas</p>
+        <p class="text-sm font-bold text-red-400">${fmt(totalExp)}</p>
+      </div>
+      <div class="card-g text-center">
+        <p class="text-xs text-slate-400">Lucro</p>
+        <p class="text-sm font-bold ${profit>=0?'text-emerald-500':'text-red-400'}">${fmt(profit)}</p>
+      </div>
+    </div>
+
+    <!-- Workday Button -->
+    ${activeWorkday?renderActiveWorkday():`
+    <button onclick="startWorkday()" class="btn-primary w-full text-center py-4 text-lg pulse-g flex items-center justify-center gap-2">
+      🚗 Iniciar Dia de Trabalho
+    </button>`}
+
+    <!-- Hoje -->
+    <div class="card-g">
+      <p class="text-sm font-semibold mb-2">📊 Hoje</p>
+      <div class="flex justify-between text-xs text-slate-400">
+        <span>Faturamento: <span class="text-emerald-500 font-bold">${fmt(todayEarned)}</span></span>
+        <span>Corridas: ${todayRevs.length}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderActiveWorkday() {
+  const wd = activeWorkday;
+  const start = wd.start_time ? new Date(wd.start_time).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '--:--';
+  return `<div class="card-g border border-emerald-600/30">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <p class="text-sm font-semibold text-emerald-400">⏳ Dia em andamento</p>
+      <span class="text-xs text-slate-400 ml-auto">Início: ${start}</span>
+    </div>
+    <div class="grid grid-cols-2 gap-3 mb-3">
+      <div><label class="text-xs text-slate-400">KM Inicial</label><p class="text-sm font-bold">${wd.km_start||0} km</p></div>
+      <div><label class="text-xs text-slate-400">Veículo <span style="color:#ef4444">*</span></label>
+        <select id="wd-vehicle" class="input-f mt-1">${byType('vehicle').map(v=>`<option value="${v.vehicle_id}" ${v.vehicle_id===wd.vehicle_id?'selected':''}>${v.vehicle_name}</option>`).join('')}</select>
+      </div>
+      <div><label class="text-xs text-slate-400">Faturamento</label>
+        <input type="number" id="wd-revenue" class="input-f mt-1" value="${wd.revenue||0}" placeholder="0.00" step="0.01">
+      </div>
+      <div><label class="text-xs text-slate-400">Gastos</label>
+        <input type="number" id="wd-expenses" class="input-f mt-1" value="${wd.expenses||0}" placeholder="0.00" step="0.01">
+      </div>
+      <div><label class="text-xs text-slate-400">KM Final</label>
+        <input type="number" id="wd-km-end" class="input-f mt-1" value="${wd.km_end||''}" placeholder="KM">
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button onclick="updateWorkday()" class="btn-secondary flex-1 text-center text-sm">💾 Salvar</button>
+      <button onclick="finishWorkday()" class="btn-primary flex-1 text-center text-sm">✅ Finalizar</button>
+    </div>
+  </div>`;
+}
+
+function startWorkday() {
+  showModal(`<h3 class="text-lg font-bold mb-4">🚗 Iniciar Dia de Trabalho</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Veículo <span style="color:#ef4444">*</span></label>
+        <select id="start-vehicle" class="input-f mt-1">${byType('vehicle').map(v=>`<option value="${v.vehicle_id}">${v.vehicle_name} (${v.km || 0} km)</option>`).join('')}</select>
+      </div>
+      <div><label class="text-xs text-slate-400">KM Inicial <span style="color:#ef4444">*</span></label>
+        <input type="number" id="start-km" class="input-f mt-1" placeholder="Ex: 45230">
+      </div>
+      <button onclick="confirmStartWorkday()" class="btn-primary w-full">Iniciar</button>
+      <p class="text-xs text-slate-500 text-center">* Campos obrigatórios</p>
+    </div>`);
+}
+
+async function confirmStartWorkday() {
+  const vid = document.getElementById('start-vehicle')?.value;
+  const km = parseFloat(document.getElementById('start-km')?.value)||0;
+  
+  if(!vid || km <= 0) {
+    showToast('Preencha todos os campos obrigatórios','error');
+    return;
+  }
+  
+  if(allData.length>=999){showToast('Limite de registros atingido','error');return;}
+  const r = await window.dataSdk.create({type:'workday',date:today(),vehicle_id:vid,km_start:km,km_end:0,revenue:0,expenses:0,start_time:new Date().toISOString(),end_time:'',status:'active',month:currentMonth()});
+  if(r.isOk){closeModal();showToast('Dia iniciado! Bom trabalho! 🚀');}else{showToast('Erro ao iniciar','error');}
+}
+
+async function updateWorkday() {
+  if(!activeWorkday)return;
+  const vid = document.getElementById('wd-vehicle')?.value || activeWorkday.vehicle_id;
+  const rev=parseFloat(document.getElementById('wd-revenue')?.value)||0;
+  const exp=parseFloat(document.getElementById('wd-expenses')?.value)||0;
+  const kmEnd=parseFloat(document.getElementById('wd-km-end')?.value)||0;
+  const r=await window.dataSdk.update({...activeWorkday,vehicle_id:vid,revenue:rev,expenses:exp,km_end:kmEnd});
+  if(r.isOk)showToast('Dados salvos!');else showToast('Erro','error');
+}
+
+async function finishWorkday() {
+  if(!activeWorkday)return;
+  const vid = document.getElementById('wd-vehicle')?.value || activeWorkday.vehicle_id;
+  const rev=parseFloat(document.getElementById('wd-revenue')?.value)||0;
+  const exp=parseFloat(document.getElementById('wd-expenses')?.value)||0;
+  const kmEnd=parseFloat(document.getElementById('wd-km-end')?.value)||0;
+  const kmDriven=kmEnd-(activeWorkday.km_start||0);
+
+  // Get vehicle data for fuel consumption calculation
+  const vehicle = byType('vehicle').find(v => v.vehicle_id === vid);
+  if(!vehicle) {
+    showToast('Veículo não encontrado','error');
+    return;
+  }
+
+  // Calculate fuel consumption
+  const fuels = byType('fuel').filter(f => f.vehicle_id === vid);
+  let avgConsumption = 7;
+  
+  if(fuels.length >= 2) {
+    const sorted = fuels.filter(f => f.km && f.liters).sort((a,b) => a.km - b.km);
+    if(sorted.length >= 2) {
+      let totalKm = 0, totalL = 0;
+      for(let i = 1; i < sorted.length; i++) {
+        totalKm += sorted[i].km - sorted[i-1].km;
+        totalL += sorted[i].liters;
+      }
+      avgConsumption = totalL > 0 ? (totalKm / totalL) : 7;
+    }
+  }
+
+  // Calculate fuel cost
+  let fuelCost = 0;
+  if(kmDriven > 0) {
+    const consumoLitros = kmDriven / avgConsumption;
+    
+    // Priority 1: Last fuel price
+    let precoPorLitro = 0;
+    if(fuels.length > 0) {
+      const lastFuel = fuels.sort((a,b) => new Date(b.date||0) - new Date(a.date||0))[0];
+      if(lastFuel && lastFuel.price_per_liter && lastFuel.price_per_liter > 0) {
+        precoPorLitro = lastFuel.price_per_liter;
+      } else {
+        // Priority 2: Average fuel price
+        const fuelsPrices = fuels.filter(f => f.price_per_liter && f.price_per_liter > 0);
+        if(fuelsPrices.length > 0) {
+          const totalPrice = fuelsPrices.reduce((s,f) => s + f.price_per_liter, 0);
+          precoPorLitro = totalPrice / fuelsPrices.length;
+        }
+      }
+    }
+    
+    // Fallback: Use 6.00 if no price data
+    if(precoPorLitro <= 0) {
+      precoPorLitro = 6.00;
+    }
+    
+    fuelCost = consumoLitros * precoPorLitro;
+  }
+
+  // Save workday
+  let r=await window.dataSdk.update({...activeWorkday,vehicle_id:vid,revenue:rev,expenses:exp,km_end:kmEnd,end_time:new Date().toISOString(),status:'done',combustivel_gasto:kmDriven>0?(kmDriven/avgConsumption):0,preco_combustivel:0,custo_combustivel:fuelCost,consumo_veiculo:avgConsumption});
+  if(!r.isOk){showToast('Erro','error');return;}
+
+  // Create revenue record
+  if(rev>0&&allData.length<998){
+    await window.dataSdk.create({type:'revenue',date:today(),value:rev,platform:'Dia de trabalho',hours:0,km:kmDriven,month:currentMonth()});
+  }
+  // Create expense record
+  if(exp>0&&allData.length<998){
+    await window.dataSdk.create({type:'expense',date:today(),value:exp,category:'Operacional',description:'Gastos do dia',month:currentMonth()});
+  }
+  showToast('Dia finalizado! Lucro: '+fmt(rev-exp)+' | KM: '+kmDriven);
+}
+
+function openGoalModal() {
+  const m=currentMonth();
+  const g=byType('goal').find(r=>r.month===m);
+  showModal(`<h3 class="text-lg font-bold mb-4">🎯 Meta Mensal</h3>
+    <label class="text-sm text-slate-400">Valor da Meta</label>
+    <input type="number" id="goal-val" class="input-f mt-1 mb-4" value="${g?g.monthly_goal:''}" placeholder="Ex: 5000" step="0.01">
+    <button onclick="saveGoal()" class="btn-primary w-full">Salvar Meta</button>`);
+}
+
+async function saveGoal() {
+  const v=parseFloat(document.getElementById('goal-val')?.value)||0;
+  const m=currentMonth();
+  const existing=byType('goal').find(r=>r.month===m);
+  let r;
+  if(existing){r=await window.dataSdk.update({...existing,monthly_goal:v});}
+  else{if(allData.length>=999){showToast('Limite atingido','error');return;}r=await window.dataSdk.create({type:'goal',month:m,monthly_goal:v});}
+  if(r.isOk){closeModal();showToast('Meta salva!');}else showToast('Erro','error');
+}
+
+function openDailyGoalModal() {
+  const m=currentMonth();
+  const g=byType('goal').find(r=>r.month===m);
+  const goalVal=g?g.monthly_goal:0;
+  const dLeft=daysLeftInMonth()||1;
+  const remaining=Math.max(0,goalVal-byType('revenue').filter(r=>(r.month||'')===m||(r.date||'').startsWith(m)).reduce((s,r)=>s+(r.value||0),0));
+  const dailyGoalCalc=goalVal>0&&remaining>0?(remaining/dLeft):0;
+  const dailyGoalRec=byType('daily_goal').find(r=>r.date===today());
+  const customVal=dailyGoalRec?dailyGoalRec.value:0;
+  
+  showModal(`<h3 class="text-lg font-bold mb-4">📍 Meta do Dia</h3>
+    <div class="card-g mb-4 p-3 rounded-lg">
+      <p class="text-xs text-slate-400 mb-2">📊 Cálculo da Meta</p>
+      <p class="text-sm mb-1"><span class="text-slate-400">Meta Mensal:</span> <span class="font-bold text-emerald-500">${fmt(goalVal)}</span></p>
+      <p class="text-sm mb-1"><span class="text-slate-400">Ganho até agora:</span> <span class="font-bold">${fmt(goalVal-remaining)}</span></p>
+      <p class="text-sm mb-2"><span class="text-slate-400">Valor restante:</span> <span class="font-bold text-emerald-500">${fmt(remaining)}</span></p>
+      <p class="text-sm"><span class="text-slate-400">Dias restantes:</span> <span class="font-bold">${dLeft}</span></p>
+      <p class="text-sm mt-2 pt-2 border-t border-slate-700"><span class="text-slate-400">Meta para hoje:</span> <span class="font-bold text-emerald-500">${fmt(dailyGoalCalc)}</span></p>
+      <p class="text-xs text-slate-500 mt-1">${fmt(remaining)} ÷ ${dLeft} dias = ${fmt(dailyGoalCalc)}/dia</p>
+    </div>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Quero mudar minha meta para hoje (opcional)</label>
+        <input type="number" id="daily-val" class="input-f mt-1" placeholder="${fmt(dailyGoalCalc)}" value="${customVal>0?customVal:''}" step="0.01">
+      </div>
+      <button onclick="saveDailyGoal()" class="btn-primary w-full">✅ Confirmar Meta</button>
+      <p class="text-xs text-slate-500 text-center">Deixe em branco para usar a meta calculada automaticamente</p>
+    </div>`);
+}
+
+async function saveDailyGoal() {
+  const customVal=parseFloat(document.getElementById('daily-val')?.value);
+  const m=currentMonth();
+  const g=byType('goal').find(r=>r.month===m);
+  const goalVal=g?g.monthly_goal:0;
+  const dLeft=daysLeftInMonth()||1;
+  const dailyGoalCalc=goalVal>0?(goalVal/dLeft):0;
+  
+  if(!isNaN(customVal)&&customVal>0){
+    // Salvar meta personalizada
+    const existing=byType('daily_goal').find(r=>r.date===today());
+    let r;
+    if(existing){
+      r=await window.dataSdk.update({...existing,value:customVal});
+    }else{
+      if(allData.length>=999){showToast('Limite atingido','error');return;}
+      r=await window.dataSdk.create({type:'daily_goal',date:today(),value:customVal,month:m});
+    }
+    if(r.isOk){
+      closeModal();
+      showToast(`Meta do dia atualizada para ${fmt(customVal)}! 🎯`);
+    }else{
+      showToast('Erro ao salvar','error');
+    }
+  }else{
+    closeModal();
+    showToast(`Meta do dia: ${fmt(dailyGoalCalc)} 🎯`);
+  }
+}
+
+// ===== VEHICLES =====
+function renderVehicles() {
+  const vehicles = byType('vehicle');
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold">🚗 Meus Veículos</h2>
+      <button onclick="openVehicleModal()" class="btn-primary text-sm px-3 py-2">+ Adicionar</button>
+    </div>
+    ${vehicles.length===0?'<div class="card-g text-center py-8"><p class="text-slate-400">Nenhum veículo cadastrado</p><p class="text-xs text-slate-500 mt-1">Adicione seu primeiro veículo</p></div>':''}
+    ${vehicles.map(v=>{
+      const fuels=byType('fuel').filter(f=>f.vehicle_id===v.vehicle_id);
+      const lastFuel=fuels.sort((a,b)=>(b.km||0)-(a.km||0))[0];
+      const avgConsumption=calcAvgConsumption(fuels);
+      const icon=v.vehicle_type==='moto'?'🏍️':v.vehicle_type==='carro'?'🚗':'🚙';
+      return `<div class="card-g">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">${icon}</span>
+            <div>
+              <p class="font-semibold">${v.vehicle_name||'Veículo'}</p>
+              <p class="text-xs text-slate-400">${v.vehicle_type||'carro'} • KM: ${v.km||0}</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openVehicleModal({__backendId:'${v.__backendId}',vehicle_id:'${v.vehicle_id}',vehicle_name:'${v.vehicle_name}',vehicle_type:'${v.vehicle_type}',km:${v.km||0}})" class="text-emerald-400 text-xs">Editar</button>
+            <button onclick="deleteRecord('${v.__backendId}','vehicle')" class="text-red-400 text-xs">Remover</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-slate-800/50 rounded-lg p-2"><span class="text-slate-400">Consumo médio</span><p class="font-bold text-emerald-500">${avgConsumption>0?avgConsumption.toFixed(1)+' km/L':'--'}</p></div>
+          <div class="bg-slate-800/50 rounded-lg p-2"><span class="text-slate-400">Abastecimentos</span><p class="font-bold">${fuels.length}</p></div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function calcAvgConsumption(fuels) {
+  const sorted=fuels.filter(f=>f.km&&f.liters).sort((a,b)=>a.km-b.km);
+  if(sorted.length<2)return 0;
+  let totalKm=0,totalL=0;
+  for(let i=1;i<sorted.length;i++){
+    totalKm+=sorted[i].km-sorted[i-1].km;
+    totalL+=sorted[i].liters;
+  }
+  return totalL>0?totalKm/totalL:0;
+}
+
+function openVehicleModal(v) {
+  showModal(`<h3 class="text-lg font-bold mb-4">${v?'Editar':'Adicionar'} Veículo</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Nome</label><input id="v-name" class="input-f mt-1" value="${v?.vehicle_name||''}" placeholder="Ex: Meu Carro"></div>
+      <div><label class="text-xs text-slate-400">Tipo</label>
+        <select id="v-type" class="input-f mt-1"><option value="carro" ${v?.vehicle_type==='carro'?'selected':''}>🚗 Carro</option><option value="moto" ${v?.vehicle_type==='moto'?'selected':''}>🏍️ Moto</option><option value="outro" ${v?.vehicle_type==='outro'?'selected':''}>🚙 Outro</option></select>
+      </div>
+      <div><label class="text-xs text-slate-400">KM Atual</label><input type="number" id="v-km" class="input-f mt-1" value="${v?.km||''}" placeholder="0"></div>
+      <div><label class="text-xs text-slate-400">Taxa de Manutenção (R$ por KM) <span style="color:#94a3b8; font-size:11px">opcional</span></label>
+        <input type="number" id="v-maint-taxa" class="input-f mt-1" value="${v?.manutencao_taxa_km||''}" placeholder="0.15" step="0.01" min="0">
+        <p class="text-xs text-slate-500 mt-1">Ex: 0.15 = R$ 0,15 por KM para reserva de manutenção</p>
+      </div>
+      <button onclick="saveVehicle(${v?`'${v.__backendId}'`:'null'})" class="btn-primary w-full">Salvar</button>
+    </div>`);
+}
+
+async function saveVehicle(id) {
+  const name=document.getElementById('v-name').value;
+  const type=document.getElementById('v-type').value;
+  const km=parseFloat(document.getElementById('v-km').value)||0;
+  const maintTaxa=parseFloat(document.getElementById('v-maint-taxa').value)||0;
+  const vid=id||'v_'+Date.now();
+  if(id){
+    const rec=allData.find(r=>r.__backendId===id);
+    if(rec){await window.dataSdk.update({...rec,vehicle_name:name,vehicle_type:type,km,manutencao_taxa_km:maintTaxa});}
+  }else{
+    if(allData.length>=999){showToast('Limite atingido','error');return;}
+    await window.dataSdk.create({type:'vehicle',vehicle_id:vid,vehicle_name:name,vehicle_type:type,km,manutencao_taxa_km:maintTaxa});
+  }
+  closeModal();showToast('Veículo salvo!');
+}
+
+// ===== FUEL =====
+function renderFuel() {
+  const vehicles=byType('vehicle');
+  const fuels=byType('fuel').sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center gap-2">
+      <button onclick="navigate('more')" class="text-slate-400"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></button>
+      <h2 class="text-lg font-bold">⛽ Abastecimentos</h2>
+      <button onclick="openFuelModal()" class="btn-primary text-sm px-3 py-2 ml-auto">+ Novo</button>
+    </div>
+    ${fuels.length===0?'<div class="card-g text-center py-8 text-slate-400">Nenhum abastecimento registrado</div>':''}
+    ${fuels.map(f=>{
+      const veh=vehicles.find(v=>v.vehicle_id===f.vehicle_id);
+      return `<div class="card-g">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="font-semibold text-sm">${f.fuel_type||'Combustível'} • ${f.liters||0}L</p>
+            <p class="text-xs text-slate-400">${f.date||''} ${f.time?'às '+f.time:''} • ${veh?.vehicle_name||'Veículo'} • ${f.station||''}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="fuel-gauge"><div class="fuel-level" style="height:${f.full_tank?'100':Math.min((f.liters||0)/50*100,100)}%;background:linear-gradient(180deg,#fbbf24,#10b981)"></div></div>
+            <div class="text-right">
+              <p class="font-bold text-emerald-500 text-sm">${fmt(f.value||0)}</p>
+              <p class="text-xs text-slate-400">${f.price_per_liter?'R$ '+f.price_per_liter.toFixed(2)+'/L':''}</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openFuelEditModal({__backendId:'${f.__backendId}',vehicle_id:'${f.vehicle_id}',fuel_type:'${f.fuel_type}',price_per_liter:${f.price_per_liter||0},liters:${f.liters||0},km:${f.km||0},station:'${f.station||''}',full_tank:${f.full_tank||false},value:${f.value||0},date:'${f.date||''}',time:'${f.time||'12:00'}'})" class="text-xs text-emerald-400">Editar</button>
+          <button onclick="deleteRecord('${f.__backendId}','fuel')" class="text-xs text-red-400">Remover</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function openFuelModal() {
+  const vehicles=byType('vehicle');
+  if(vehicles.length===0){showToast('Adicione um veículo primeiro','error');return;}
+  showModal(`<h3 class="text-lg font-bold mb-4">⛽ Novo Abastecimento</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Veículo</label>
+        <select id="f-vehicle" class="input-f mt-1">${vehicles.map(v=>`<option value="${v.vehicle_id}">${v.vehicle_name}</option>`).join('')}</select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Data</label><input type="date" id="f-date" class="input-f mt-1" value="${today()}"></div>
+        <div><label class="text-xs text-slate-400">Hora</label><input type="time" id="f-time" class="input-f mt-1" value="12:00"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Combustível</label>
+        <select id="f-type" class="input-f mt-1"><option>Gasolina</option><option>Etanol</option><option>Diesel</option><option>GNV</option></select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Preço/L</label><input type="number" id="f-price" class="input-f mt-1" step="0.01" placeholder="5.89"></div>
+        <div><label class="text-xs text-slate-400">Litros</label><input type="number" id="f-liters" class="input-f mt-1" step="0.01" placeholder="30"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">KM Atual</label><input type="number" id="f-km" class="input-f mt-1" placeholder="45000"></div>
+      <div><label class="text-xs text-slate-400">Posto</label><input id="f-station" class="input-f mt-1" placeholder="Nome do posto"></div>
+      <div class="flex items-center gap-2"><input type="checkbox" id="f-full"><label for="f-full" class="text-sm text-slate-400">Tanque cheio</label></div>
+      <button onclick="saveFuel()" class="btn-primary w-full">Salvar</button>
+    </div>`);
+}
+
+async function saveFuel() {
+  if(allData.length>=999){showToast('Limite atingido','error');return;}
+  const vid=document.getElementById('f-vehicle').value;
+  const price=parseFloat(document.getElementById('f-price').value)||0;
+  const liters=parseFloat(document.getElementById('f-liters').value)||0;
+  const km=parseFloat(document.getElementById('f-km').value)||0;
+  const date=document.getElementById('f-date').value;
+  const time=document.getElementById('f-time').value;
+  const r=await window.dataSdk.create({
+    type:'fuel',date:date,time:time,vehicle_id:vid,fuel_type:document.getElementById('f-type').value,
+    price_per_liter:price,liters,value:price*liters,km,station:document.getElementById('f-station').value,
+    full_tank:document.getElementById('f-full').checked,month:currentMonth()
+  });
+  // Update vehicle km
+  const veh=byType('vehicle').find(v=>v.vehicle_id===vid);
+  if(veh&&km>0)await window.dataSdk.update({...veh,km});
+  if(r.isOk){closeModal();showToast('Abastecimento registrado!');}else showToast('Erro','error');
+}
+
+function openFuelEditModal(f) {
+  const vehicles=byType('vehicle');
+  showModal(`<h3 class="text-lg font-bold mb-4">⛽ Editar Abastecimento</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Veículo</label>
+        <select id="f-vehicle-edit" class="input-f mt-1">${vehicles.map(v=>`<option value="${v.vehicle_id}" ${v.vehicle_id===f.vehicle_id?'selected':''}>${v.vehicle_name}</option>`).join('')}</select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Data</label><input type="date" id="f-date-edit" class="input-f mt-1" value="${f.date||today()}"></div>
+        <div><label class="text-xs text-slate-400">Hora</label><input type="time" id="f-time-edit" class="input-f mt-1" value="${f.time||'12:00'}"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Combustível</label>
+        <select id="f-type-edit" class="input-f mt-1">
+          <option value="Gasolina" ${f.fuel_type==='Gasolina'?'selected':''}>Gasolina</option>
+          <option value="Etanol" ${f.fuel_type==='Etanol'?'selected':''}>Etanol</option>
+          <option value="Diesel" ${f.fuel_type==='Diesel'?'selected':''}>Diesel</option>
+          <option value="GNV" ${f.fuel_type==='GNV'?'selected':''}>GNV</option>
+        </select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Preço/L</label><input type="number" id="f-price-edit" class="input-f mt-1" step="0.01" value="${f.price_per_liter||0}"></div>
+        <div><label class="text-xs text-slate-400">Litros</label><input type="number" id="f-liters-edit" class="input-f mt-1" step="0.01" value="${f.liters||0}"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">KM</label><input type="number" id="f-km-edit" class="input-f mt-1" value="${f.km||0}"></div>
+      <div><label class="text-xs text-slate-400">Posto</label><input id="f-station-edit" class="input-f mt-1" value="${f.station||''}"></div>
+      <div class="flex items-center gap-2"><input type="checkbox" id="f-full-edit" ${f.full_tank?'checked':''}><label for="f-full-edit" class="text-sm text-slate-400">Tanque cheio</label></div>
+      <button onclick="saveFuelEdit('${f.__backendId}')" class="btn-primary w-full">Salvar</button>
+    </div>`);
+}
+
+async function saveFuelEdit(id) {
+  const rec=allData.find(r=>r.__backendId===id);
+  if(!rec){showToast('Registro não encontrado','error');return;}
+  
+  const vid=document.getElementById('f-vehicle-edit').value;
+  const date=document.getElementById('f-date-edit').value;
+  const time=document.getElementById('f-time-edit').value;
+  const price=parseFloat(document.getElementById('f-price-edit').value)||0;
+  const liters=parseFloat(document.getElementById('f-liters-edit').value)||0;
+  const km=parseFloat(document.getElementById('f-km-edit').value)||0;
+  
+  const r=await window.dataSdk.update({
+    ...rec,
+    vehicle_id:vid,
+    date:date,
+    time:time,
+    fuel_type:document.getElementById('f-type-edit').value,
+    price_per_liter:price,
+    liters,
+    value:price*liters,
+    km,
+    station:document.getElementById('f-station-edit').value,
+    full_tank:document.getElementById('f-full-edit').checked
+  });
+  
+  // Update vehicle km
+  const veh=byType('vehicle').find(v=>v.vehicle_id===vid);
+  if(veh&&km>0)await window.dataSdk.update({...veh,km});
+  
+  if(r.isOk){closeModal();showToast('Abastecimento atualizado!');}else showToast('Erro','error');
+}
+
+// ===== REVENUE =====
+function renderRevenue() {
+  const revenues=monthRecords('revenue',currentMonth()).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const total=revenues.reduce((s,r)=>s+(r.value||0),0);
+  const totalKm=revenues.reduce((s,r)=>s+(r.km||0),0);
+  const totalHrs=revenues.reduce((s,r)=>s+(r.hours||0),0);
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold">💸 Receitas</h2>
+      <button onclick="openRevenueModal()" class="btn-primary text-sm px-3 py-2">+ Registrar</button>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+      <div class="card-g text-center"><p class="text-xs text-slate-400">Total</p><p class="text-sm font-bold text-emerald-500">${fmt(total)}</p></div>
+      <div class="card-g text-center"><p class="text-xs text-slate-400">R$/KM</p><p class="text-sm font-bold">${totalKm>0?(total/totalKm).toFixed(2):'--'}</p></div>
+      <div class="card-g text-center"><p class="text-xs text-slate-400">R$/Hora</p><p class="text-sm font-bold">${totalHrs>0?(total/totalHrs).toFixed(2):'--'}</p></div>
+    </div>
+    ${revenues.length===0?'<div class="card-g text-center py-8 text-slate-400">Nenhuma receita registrada</div>':''}
+    ${revenues.map(r=>`<div class="card-g flex justify-between items-center">
+      <div>
+        <p class="font-semibold text-sm">${r.platform||'--'}</p>
+        <p class="text-xs text-slate-400">${r.date||''} ${r.time?'às '+r.time:''} • ${r.km||0}km • ${r.hours||0}h</p>
+      </div>
+      <div class="text-right flex gap-2">
+        <button onclick="openRevenueModal({__backendId:'${r.__backendId}',platform:'${r.platform}',date:'${r.date}',time:'${r.time||'12:00'}',value:${r.value},km:${r.km||0},hours:${r.hours||0}})" class="text-xs text-emerald-400">Editar</button>
+        <button onclick="deleteRecord('${r.__backendId}','revenue')" class="text-xs text-red-400">Remover</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function openRevenueModal(r) {
+  showModal(`<h3 class="text-lg font-bold mb-4">${r?'Editar':'Nova'} Receita</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Plataforma</label>
+        <select id="r-platform" class="input-f mt-1"><option value="Uber" ${r?.platform==='Uber'?'selected':''}>Uber</option><option value="99" ${r?.platform==='99'?'selected':''}>99</option><option value="iFood" ${r?.platform==='iFood'?'selected':''}>iFood</option><option value="Rappi" ${r?.platform==='Rappi'?'selected':''}>Rappi</option><option value="Outro" ${r?.platform==='Outro'?'selected':''}>Outro</option></select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Data</label><input type="date" id="r-date" class="input-f mt-1" value="${r?.date||today()}"></div>
+        <div><label class="text-xs text-slate-400">Hora</label><input type="time" id="r-time" class="input-f mt-1" value="${r?.time||'12:00'}"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Valor</label><input type="number" id="r-value" class="input-f mt-1" step="0.01" value="${r?.value||''}" placeholder="150.00"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Horas</label><input type="number" id="r-hours" class="input-f mt-1" step="0.5" value="${r?.hours||''}" placeholder="8"></div>
+        <div><label class="text-xs text-slate-400">KM rodados</label><input type="number" id="r-km" class="input-f mt-1" value="${r?.km||''}" placeholder="120"></div>
+      </div>
+      <button onclick="saveRevenue(${r?`'${r.__backendId}'`:'null'})" class="btn-primary w-full">Salvar</button>
+    </div>`);
+}
+
+async function saveRevenue(id) {
+  const platform=document.getElementById('r-platform').value;
+  const date=document.getElementById('r-date').value;
+  const time=document.getElementById('r-time').value;
+  const value=parseFloat(document.getElementById('r-value').value)||0;
+  const hours=parseFloat(document.getElementById('r-hours').value)||0;
+  const km=parseFloat(document.getElementById('r-km').value)||0;
+  
+  // Extract month, day, and year from selected date (STRICTLY from user input)
+  const [selectedYear, selectedMonth, selectedDay] = date.split('-');
+  const monthKey = `${selectedYear}-${selectedMonth}`;
+  const dia = parseInt(selectedDay);
+  const mes = parseInt(selectedMonth);
+  const ano = parseInt(selectedYear);
+  
+  if(id){
+    const rec=allData.find(r=>r.__backendId===id);
+    if(rec){await window.dataSdk.update({...rec,platform,date,time,value,hours,km,month:monthKey,dia,mes,ano});}
+  }else{
+    if(allData.length>=999){showToast('Limite atingido','error');return;}
+    await window.dataSdk.create({
+      type:'revenue',date:date,time:time,platform,value,hours,km,month:monthKey,dia,mes,ano
+    });
+  }
+  closeModal();showToast('Receita salva!');
+}
+
+// ===== EXPENSES =====
+function renderExpenses() {
+  const expenses=monthRecords('expense',currentMonth()).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const total=expenses.reduce((s,r)=>s+(r.value||0),0);
+  const cats={};expenses.forEach(e=>{cats[e.category||'Outros']=(cats[e.category||'Outros']||0)+(e.value||0);});
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold">🧾 Despesas</h2>
+      <button onclick="openExpenseModal()" class="btn-primary text-sm px-3 py-2">+ Registrar</button>
+    </div>
+    <div class="card-g"><p class="text-xs text-slate-400">Total do mês</p><p class="text-xl font-bold text-red-400">${fmt(total)}</p></div>
+    ${Object.keys(cats).length>0?`<div class="card-g space-y-2">
+      <p class="text-sm font-semibold mb-2">Por Categoria</p>
+      ${Object.entries(cats).map(([c,v])=>`<div class="flex justify-between text-sm"><span class="text-slate-400">${c}</span><span class="font-bold text-red-400">${fmt(v)}</span></div>`).join('')}
+    </div>`:''}
+    ${expenses.length===0?'<div class="card-g text-center py-8 text-slate-400">Nenhuma despesa registrada</div>':''}
+    ${expenses.map(e=>`<div class="card-g flex justify-between items-center">
+      <div>
+        <p class="font-semibold text-sm">${e.category||'Outros'}</p>
+        <p class="text-xs text-slate-400">${e.date||''} ${e.time?'às '+e.time:''} • ${e.description||''}</p>
+      </div>
+      <div class="text-right flex gap-2">
+        <button onclick="openExpenseModal({__backendId:'${e.__backendId}',category:'${e.category}',date:'${e.date}',time:'${e.time||'12:00'}',value:${e.value},description:'${e.description}'})" class="text-xs text-emerald-400">Editar</button>
+        <button onclick="deleteRecord('${e.__backendId}','expense')" class="text-xs text-red-400">Remover</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function openExpenseModal(e) {
+  showModal(`<h3 class="text-lg font-bold mb-4">${e?'Editar':'Nova'} Despesa</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Categoria</label>
+        <select id="e-cat" class="input-f mt-1"><option value="Combustível" ${e?.category==='Combustível'?'selected':''}>Combustível</option><option value="Manutenção" ${e?.category==='Manutenção'?'selected':''}>Manutenção</option><option value="Alimentação" ${e?.category==='Alimentação'?'selected':''}>Alimentação</option><option value="Outros" ${e?.category==='Outros'?'selected':''}>Outros</option></select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Data</label><input type="date" id="e-date" class="input-f mt-1" value="${e?.date||today()}"></div>
+        <div><label class="text-xs text-slate-400">Hora</label><input type="time" id="e-time" class="input-f mt-1" value="${e?.time||'12:00'}"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Valor</label><input type="number" id="e-val" class="input-f mt-1" step="0.01" value="${e?.value||''}" placeholder="50.00"></div>
+      <div><label class="text-xs text-slate-400">Descrição</label><input id="e-desc" class="input-f mt-1" value="${e?.description||''}" placeholder="Detalhes"></div>
+      <button onclick="saveExpense(${e?`'${e.__backendId}'`:'null'})" class="btn-primary w-full">Salvar</button>
+    </div>`);
+}
+
+async function saveExpense(id) {
+  const category=document.getElementById('e-cat').value;
+  const date=document.getElementById('e-date').value;
+  const time=document.getElementById('e-time').value;
+  const value=parseFloat(document.getElementById('e-val').value)||0;
+  const description=document.getElementById('e-desc').value;
+  
+  // Extract month, day, and year from selected date (STRICTLY from user input)
+  const [selectedYear, selectedMonth, selectedDay] = date.split('-');
+  const monthKey = `${selectedYear}-${selectedMonth}`;
+  const dia = parseInt(selectedDay);
+  const mes = parseInt(selectedMonth);
+  const ano = parseInt(selectedYear);
+  
+  if(id){
+    const rec=allData.find(r=>r.__backendId===id);
+    if(rec){await window.dataSdk.update({...rec,category,date,time,value,description,month:monthKey,dia,mes,ano});}
+  }else{
+    if(allData.length>=999){showToast('Limite atingido','error');return;}
+    await window.dataSdk.create({
+      type:'expense',date:date,time:time,category,value,description,month:monthKey,dia,mes,ano
+    });
+  }
+  closeModal();showToast('Despesa salva!');
+}
+
+// ===== TRIPS =====
+let activeTrip = null;
+let tripTimer = null;
+let tripStartTime = null;
+let tripAutoSaveTimer = null;
+let lastRenderTime = 0;
+const TRIP_STORAGE_KEY = 'driver_finance_active_trip';
+const TRIP_AUTO_SAVE_INTERVAL = 5000; // 5 segundos
+
+function renderTrips() {
+  const trips = byType('trip').sort((a,b) => new Date(b.data_hora_inicio||0) - new Date(a.data_hora_inicio||0));
+  const vehicles = byType('vehicle');
+  
+  // Calculate totals
+  const totalDistance = trips.reduce((s,t) => s + (t.distancia_percorrida||0), 0);
+  const totalTime = trips.reduce((s,t) => s + (t.tempo_total||0), 0);
+  const totalFuelCost = trips.reduce((s,t) => s + (t.custo_combustivel||0), 0);
+  const avgEfficiency = trips.length > 0 ? trips.reduce((s,t) => s + (t.velocidade_media||0), 0) / trips.length : 0;
+  
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold">🗺️ Minhas Viagens</h2>
+      ${activeTrip ? '' : `<button onclick="initiateTripFlow()" class="btn-primary text-sm px-3 py-2">+ Nova</button>`}
+    </div>
+    
+    <!-- Active Trip In Progress -->
+    ${activeTrip ? renderActiveTripUI() : ''}
+    
+    <!-- Stats -->
+    ${trips.length > 0 && !activeTrip ? `<div class="grid grid-cols-2 gap-3">
+      <div class="card-g text-center">
+        <p class="text-xs text-slate-400">Total Distância</p>
+        <p class="text-sm font-bold text-emerald-500">${totalDistance.toFixed(1)} km</p>
+      </div>
+      <div class="card-g text-center">
+        <p class="text-xs text-slate-400">Custo Combustível</p>
+        <p class="text-sm font-bold text-red-400">${fmt(totalFuelCost)}</p>
+      </div>
+      <div class="card-g text-center">
+        <p class="text-xs text-slate-400">Tempo Total</p>
+        <p class="text-sm font-bold">${formatTime(totalTime)}</p>
+      </div>
+      <div class="card-g text-center">
+        <p class="text-xs text-slate-400">Velocidade Média</p>
+        <p class="text-sm font-bold">${avgEfficiency.toFixed(1)} km/h</p>
+      </div>
+    </div>` : ''}
+    
+    ${trips.length === 0 && !activeTrip ? '<div class="card-g text-center py-8"><p class="text-slate-400">Nenhuma viagem registrada</p><p class="text-xs text-slate-500 mt-1">Comece a registrar suas viagens</p></div>' : ''}
+    
+    <div class="space-y-3">
+      ${trips.map(t => {
+        const veh = vehicles.find(v => v.vehicle_id === t.vehicle_id);
+        const startTime = new Date(t.data_hora_inicio).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+        const endTime = new Date(t.data_hora_final).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+        
+        // Calcular consumo correto: distância (km) ÷ média do veículo (km/L)
+        const fuels = byType('fuel').filter(f => f.vehicle_id === t.vehicle_id);
+        let avgConsumption = 7; // fallback padrão
+        
+        if(fuels.length >= 2) {
+          const sorted = fuels.filter(f => f.km && f.liters).sort((a,b) => a.km - b.km);
+          if(sorted.length >= 2) {
+            let totalKm = 0, totalL = 0;
+            for(let i = 1; i < sorted.length; i++) {
+              totalKm += sorted[i].km - sorted[i-1].km;
+              totalL += sorted[i].liters;
+            }
+            avgConsumption = totalL > 0 ? totalKm / totalL : 7;
+          }
+        }
+        
+        // Fórmula correta: consumo (L) = distância (km) ÷ média (km/L)
+        const distance = t.distancia_percorrida || 0;
+        const fuelConsumption = distance > 0 ? (distance / avgConsumption) : 0;
+        
+        // Cálculo de tempo: fim - início em minutos (mínimo 1m)
+        const timeInMs = new Date(t.data_hora_final) - new Date(t.data_hora_inicio);
+        const timeInMinutes = Math.max(1, Math.floor(timeInMs / 60000));
+        
+        return `<div class="card-g">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <p class="font-semibold text-sm">📍 ${t.local_origem||'--'} → ${t.local_destino||'--'}</p>
+              <p class="text-xs text-slate-400">${new Date(t.data_hora_inicio).toLocaleDateString('pt-BR')} • ${startTime} às ${endTime}</p>
+              <p class="text-xs text-slate-500">${veh?.vehicle_name || 'Veículo'}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
+            <div><span class="text-slate-400">Distância</span><p class="font-bold text-emerald-500">${distance.toFixed(1)} km</p></div>
+            <div><span class="text-slate-400">Tempo</span><p class="font-bold">${timeInMinutes}m</p></div>
+            <div><span class="text-slate-400">Consumo</span><p class="font-bold">${fuelConsumption.toFixed(2)}L</p></div>
+            <div><span class="text-slate-400">Custo Combustível</span><p class="font-bold text-red-400">${fmt(t.custo_combustivel||0)}</p></div>
+          </div>
+          <button onclick="deleteRecord('${t.__backendId}','trip')" class="text-xs text-red-400">Remover</button>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderActiveTripUI() {
+  if(!activeTrip) return '';
+  
+  const veh = byType('vehicle').find(v => v.vehicle_id === activeTrip.vehicle_id);
+  
+  // Calculate elapsed time from tripStartTime (which is set to Date.now() at trip start)
+  const elapsedTime = tripStartTime ? (Date.now() - tripStartTime) : 0;
+  const totalSeconds = Math.floor(elapsedTime / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  const maxSeconds = 12 * 3600;
+  const progressPct = Math.min((totalSeconds / maxSeconds) * 100, 100);
+  
+  // Format time display - show actual elapsed time (0m 0s when just started)
+  const timeDisplay = `${minutes}m ${seconds}s`;
+  
+  // Get final KM input value for calculations
+  const kmFinalInput = document.getElementById('trip-final-km');
+  const kmFinal = kmFinalInput ? parseFloat(kmFinalInput.value) : 0;
+  const distance = kmFinal > activeTrip.km_inicial ? (kmFinal - activeTrip.km_inicial) : 0;
+  
+  // Get vehicle consumption and maintenance rate
+  const fuels = byType('fuel').filter(f => f.vehicle_id === activeTrip.vehicle_id);
+  let avgConsumption = 7;
+  if(fuels.length >= 2) {
+    const sorted = fuels.filter(f => f.km && f.liters).sort((a,b) => a.km - b.km);
+    if(sorted.length >= 2) {
+      let totalKm = 0, totalL = 0;
+      for(let i = 1; i < sorted.length; i++) {
+        totalKm += sorted[i].km - sorted[i-1].km;
+        totalL += sorted[i].liters;
+      }
+      avgConsumption = totalL > 0 ? totalKm / totalL : 7;
+    }
+  }
+  
+  // Corrigir cálculo de consumo: distância ÷ média do veículo (km/L)
+  const estimatedFuel = distance > 0 ? (distance / avgConsumption) : 0;
+  
+  // Get cost per km for fuel
+  const expenses = monthRecords('expense', currentMonth()).filter(e => e.category === 'Combustível');
+  const totalFuelExpense = expenses.reduce((s,e) => s + (e.value||0), 0);
+  const totalFuelKm = byType('fuel').filter(f => f.date.startsWith(currentMonth())).reduce((s,f) => s + (f.km||0), 0);
+  const costPerKm = totalFuelKm > 0 ? (totalFuelExpense / totalFuelKm) : 0.10;
+  
+  const fuelCost = distance > 0 ? (distance * costPerKm) : 0;
+  const maintCost = distance > 0 ? (distance * (veh?.manutencao_taxa_km || 0)) : 0;
+  const totalCost = fuelCost + maintCost;
+  
+  // For now, assume daily revenue - it will be captured during finishTrip
+  const faturamentoPrevisto = 0; // Will be asked in finishTrip
+  const lucroLiquido = faturamentoPrevisto - totalCost;
+  
+  return `<div class="card-accent border-2 border-emerald-400">
+    <div class="flex items-center gap-2 mb-4">
+      <p class="text-sm font-semibold text-white">⏳ Viagem em andamento</p>
+    </div>
+    
+    <!-- Time Display (Static) -->
+    <div class="mb-4 p-3 rounded-lg bg-white/10 text-center">
+      <p class="text-xs text-emerald-100 mb-1">Tempo decorrido</p>
+      <p class="text-2xl font-bold text-white font-mono" id="trip-timer-display">${timeDisplay}</p>
+    </div>
+    
+    <!-- Progress Bar (Smooth Animation) -->
+    <div class="mb-4">
+      <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-500" id="trip-progress-bar" style="width:${progressPct}%; transition:width 0.3s ease-out"></div>
+      </div>
+    </div>
+    
+    <!-- Trip Info -->
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div>
+        <p class="text-xs text-emerald-100">Veículo</p>
+        <p class="font-bold text-white text-sm">${veh?.vehicle_name || 'Veículo'}</p>
+      </div>
+      <div>
+        <p class="text-xs text-emerald-100">KM Inicial</p>
+        <p class="font-bold text-white text-sm">${(activeTrip.km_inicial || 0).toFixed(0)} km</p>
+      </div>
+      <div>
+        <p class="text-xs text-emerald-100">Origem</p>
+        <p class="font-bold text-white text-sm">${activeTrip.local_origem || '--'}</p>
+      </div>
+      <div>
+        <p class="text-xs text-emerald-100">Destino</p>
+        <p class="font-bold text-white text-sm">${activeTrip.local_destino || '--'}</p>
+      </div>
+    </div>
+    
+    <!-- Final KM Input -->
+    <div class="mb-4">
+      <label class="text-xs text-emerald-100">KM Final <span style="color:#fff">*</span></label>
+      <input type="number" id="trip-final-km" class="input-f mt-2" placeholder="Ex: 45150" step="0.1" style="border-color:#10b981;background:rgba(255,255,255,.1);color:#fff;" oninput="updateTripCalculations()">
+    </div>
+    
+    <!-- Real-time Calculations -->
+    ${distance > 0 ? `<div class="mb-4 p-3 rounded-lg bg-white/10 text-xs space-y-2">
+      <div class="flex justify-between"><span class="text-emerald-100">Distância:</span><span class="font-bold text-white">${distance.toFixed(1)} km</span></div>
+      <div class="flex justify-between"><span class="text-emerald-100">Consumo médio:</span><span class="font-bold text-white">${avgConsumption.toFixed(1)} km/L</span></div>
+      <div class="flex justify-between"><span class="text-emerald-100">Combustível est.:</span><span class="font-bold text-white">${(distance / avgConsumption).toFixed(2)} L</span></div>
+      <div class="flex justify-between border-t border-white/20 pt-2 mt-2"><span class="text-emerald-100">💰 Custo Combustível:</span><span class="font-bold text-red-300">${fmt(fuelCost)}</span></div>
+      <div class="flex justify-between"><span class="text-emerald-100">🔧 Reserva Manutenção:</span><span class="font-bold text-orange-300">${fmt(maintCost)}</span></div>
+      <div class="flex justify-between border-t border-white/20 pt-2 mt-2"><span class="text-emerald-100">📊 Total de Custos:</span><span class="font-bold text-red-300">${fmt(totalCost)}</span></div>
+    </div>` : ''}
+    
+    <!-- Buttons -->
+    <div class="flex gap-2">
+      <button onclick="cancelTrip()" class="flex-1 bg-white/20 text-white rounded-lg py-3 font-semibold text-sm hover:bg-white/30">✕ Cancelar</button>
+      <button onclick="finishTrip()" class="flex-1 bg-white text-emerald-600 rounded-lg py-3 font-semibold text-sm hover:bg-white/90">✅ Finalizar</button>
+    </div>
+  </div>`;
+}
+
+function updateTripCalculations() {
+  const activeTripUI = document.querySelector('.card-accent[style*="border-emerald"]');
+  if(activeTripUI) {
+    renderPage();
+  }
+}
+
+function formatTime(ms) {
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor((ms % 3600000) / 60000);
+  return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+}
+
+function initiateTripFlow() {
+  const vehicles = byType('vehicle');
+  if(vehicles.length === 0) {
+    showToast('Adicione um veículo primeiro','error');
+    return;
+  }
+  
+  showModal(`<h3 class="text-lg font-bold mb-4">🗺️ Iniciar Viagem</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Veículo <span style="color:#ef4444">*</span></label>
+        <select id="t-vehicle" class="input-f mt-1">${vehicles.map(v => `<option value="${v.vehicle_id}">${v.vehicle_name} (${v.km || 0} km)</option>`).join('')}</select>
+      </div>
+      <div><label class="text-xs text-slate-400">Local de Origem <span style="color:#ef4444">*</span></label>
+        <input id="t-origin" class="input-f mt-1" placeholder="Ex: Zona Norte">
+      </div>
+      <div><label class="text-xs text-slate-400">Destino <span style="color:#ef4444">*</span></label>
+        <input id="t-destination" class="input-f mt-1" placeholder="Ex: Centro">
+      </div>
+      <div><label class="text-xs text-slate-400">KM Inicial <span style="color:#ef4444">*</span></label>
+        <input type="number" id="t-km-initial" class="input-f mt-1" placeholder="45000" step="0.1">
+      </div>
+      <button onclick="startTrip()" class="btn-primary w-full">🚀 Iniciar</button>
+      <p class="text-xs text-slate-500 text-center">* Campos obrigatórios</p>
+    </div>`);
+}
+
+function startTrip() {
+  const vid = document.getElementById('t-vehicle').value;
+  const origin = document.getElementById('t-origin').value;
+  const destination = document.getElementById('t-destination').value;
+  const kmInit = parseFloat(document.getElementById('t-km-initial').value) || 0;
+  
+  if(!origin || !destination || kmInit <= 0 || !vid) {
+    showToast('Preencha todos os campos obrigatórios','error');
+    return;
+  }
+  
+  const vehicles = byType('vehicle');
+  const vehicle = vehicles.find(v => v.vehicle_id === vid);
+  
+  if(!vehicle) {
+    showToast('Veículo não encontrado','error');
+    return;
+  }
+  
+  try {
+    // CRITICAL: Set precise start time EXACTLY at this moment
+    const startTimeISO = new Date().toISOString();
+    const nowMs = Date.now();
+    
+    // Initialize active trip with exact start time
+    activeTrip = {
+      vehicle_id: vid,
+      local_origem: origin,
+      local_destino: destination,
+      km_inicial: kmInit,
+      data_hora_inicio: startTimeISO,
+      status: 'em_andamento'
+    };
+    
+    // Save to localStorage immediately
+    localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(activeTrip));
+    
+    // Set trip start time for chronometer - MUST BE NOW, NOT BEFORE
+    tripStartTime = nowMs;
+    
+    closeModal();
+    
+    // Start continuous timer update (100ms precision for smooth centiseconds)
+    if(tripTimer) clearInterval(tripTimer);
+    tripTimer = setInterval(() => {
+      try {
+        // Update timer display every 100ms
+        if(tripStartTime) {
+          const elapsedTime = Date.now() - tripStartTime;
+          const minutes = Math.floor(elapsedTime / 60000);
+          const seconds = Math.floor((elapsedTime % 60000) / 1000);
+          const centiseconds = Math.floor((elapsedTime % 1000) / 10);
+          const timeDisplay = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(centiseconds).padStart(2, '0')}`;
+          
+          const timerDisplay = document.getElementById('trip-timer-display');
+          if(timerDisplay) {
+            timerDisplay.textContent = timeDisplay;
+          }
+          
+          // Update progress bar
+          const totalSeconds = Math.floor(elapsedTime / 1000);
+          const maxSeconds = 12 * 3600;
+          const progressPct = Math.min((totalSeconds / maxSeconds) * 100, 100);
+          const progressBar = document.getElementById('trip-progress-bar');
+          if(progressBar) {
+            progressBar.style.width = `${progressPct}%`;
+          }
+        }
+      } catch(e) {
+        console.error('Erro no timer da viagem:', e);
+      }
+    }, 100);
+    
+    // Start auto-save timer (saves trip state periodically)
+    if(tripAutoSaveTimer) clearInterval(tripAutoSaveTimer);
+    tripAutoSaveTimer = setInterval(() => {
+      try {
+        autoSaveTrip();
+      } catch(e) {
+        console.error('Erro no auto-save da viagem:', e);
+      }
+    }, TRIP_AUTO_SAVE_INTERVAL);
+    
+    renderPage();
+  } catch(e) {
+    console.error('Erro ao iniciar viagem:', e);
+    showToast('Erro ao iniciar viagem','error');
+    activeTrip = null;
+    tripStartTime = null;
+  }
+}
+
+function autoSaveTrip() {
+  if(!activeTrip || !tripStartTime) return;
+  
+  try {
+    const kmFinalInput = document.getElementById('trip-final-km');
+    const kmFinal = kmFinalInput ? parseFloat(kmFinalInput.value) : 0;
+    
+    // Update activeTrip with current state
+    const currentState = {
+      ...activeTrip,
+      km_final_temporario: kmFinal,
+      ultimo_save: new Date().toISOString(),
+      tempo_decorrido: Date.now() - tripStartTime,
+      status: 'em_andamento'
+    };
+    
+    // Save to localStorage
+    localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(currentState));
+  } catch(e) {
+    console.error('Erro ao salvar viagem automaticamente:', e);
+  }
+}
+
+function recoverActiveTrip() {
+  try {
+    const savedTrip = localStorage.getItem(TRIP_STORAGE_KEY);
+    if(savedTrip) {
+      const recovered = JSON.parse(savedTrip);
+      
+      // Verify trip is still active and not too old (24 horas)
+      if(recovered.status === 'em_andamento') {
+        const startTime = new Date(recovered.data_hora_inicio).getTime();
+        const now = Date.now();
+        const horasDecorridas = (now - startTime) / (1000 * 60 * 60);
+        
+        if(horasDecorridas < 24) {
+          activeTrip = recovered;
+          
+          // CRITICAL: Set tripStartTime to the EXACT original start
+          tripStartTime = startTime;
+          
+          // Restart timers
+          if(tripTimer) clearInterval(tripTimer);
+          tripTimer = setInterval(() => {
+            try {
+              // Update timer display every 100ms
+              if(tripStartTime) {
+                const elapsedTime = Date.now() - tripStartTime;
+                const minutes = Math.floor(elapsedTime / 60000);
+                const seconds = Math.floor((elapsedTime % 60000) / 1000);
+                const centiseconds = Math.floor((elapsedTime % 1000) / 10);
+                const timeDisplay = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(centiseconds).padStart(2, '0')}`;
+                
+                const timerDisplay = document.getElementById('trip-timer-display');
+                if(timerDisplay) {
+                  timerDisplay.textContent = timeDisplay;
+                }
+                
+                // Update progress bar
+                const totalSeconds = Math.floor(elapsedTime / 1000);
+                const maxSeconds = 12 * 3600;
+                const progressPct = Math.min((totalSeconds / maxSeconds) * 100, 100);
+                const progressBar = document.getElementById('trip-progress-bar');
+                if(progressBar) {
+                  progressBar.style.width = `${progressPct}%`;
+                }
+              }
+            } catch(e) {
+              console.error('Erro no timer recuperado:', e);
+            }
+          }, 100);
+          
+          if(tripAutoSaveTimer) clearInterval(tripAutoSaveTimer);
+          tripAutoSaveTimer = setInterval(() => {
+            try {
+              autoSaveTrip();
+            } catch(e) {
+              console.error('Erro no auto-save recuperado:', e);
+            }
+          }, TRIP_AUTO_SAVE_INTERVAL);
+          
+          showToast('✅ Viagem recuperada com sucesso!');
+          return true;
+        } else {
+          // Viagem expirou (mais de 24h)
+          localStorage.removeItem(TRIP_STORAGE_KEY);
+        }
+      }
+    }
+  } catch(e) {
+    console.error('Erro ao recuperar viagem:', e);
+  }
+  return false;
+}
+
+async function finishTrip() {
+  if(!activeTrip) return;
+  
+  try {
+    const kmFinal = parseFloat(document.getElementById('trip-final-km')?.value) || 0;
+    
+    if(kmFinal <= 0) {
+      showToast('Informe o KM Final','error');
+      return;
+    }
+    
+    if(kmFinal <= activeTrip.km_inicial) {
+      showToast('KM Final deve ser maior que KM Inicial','error');
+      return;
+    }
+    
+    const vehicles = byType('vehicle');
+    const vehicle = vehicles.find(v => v.vehicle_id === activeTrip.vehicle_id);
+    
+    if(!vehicle) {
+      showToast('Veículo não encontrado','error');
+      return;
+    }
+    
+    // Use precise end time
+    const endTime = new Date().toISOString();
+    
+    // Calculate elapsed time from original start
+    const startDate = new Date(activeTrip.data_hora_inicio);
+    const endDate = new Date(endTime);
+    const timeInMs = endDate - startDate;
+    
+    const distance = kmFinal - activeTrip.km_inicial;
+    
+    // Correct time calculation in minutes (minimum 1m)
+    const timeInMinutes = Math.max(1, Math.floor(timeInMs / 60000));
+    
+    // Get vehicle's average consumption from fuel records
+    const fuels = byType('fuel').filter(f => f.vehicle_id === activeTrip.vehicle_id);
+    let avgConsumption = 7;
+    if(fuels.length >= 2) {
+      const sorted = fuels.filter(f => f.km && f.liters).sort((a,b) => a.km - b.km);
+      if(sorted.length >= 2) {
+        let totalKm = 0, totalL = 0;
+        for(let i = 1; i < sorted.length; i++) {
+          totalKm += sorted[i].km - sorted[i-1].km;
+          totalL += sorted[i].liters;
+        }
+        avgConsumption = totalL > 0 ? totalKm / totalL : 7;
+      }
+    }
+    
+    // Correct fuel consumption: distance ÷ vehicle average (km/L)
+    const consumoLitros = distance / avgConsumption;
+    
+    // Get fuel price (Priority 1: last fuel, Priority 2: average)
+    let precoPorLitro = 0;
+    
+    if(fuels.length > 0) {
+      // Priority 1: Last fuel price
+      const lastFuel = fuels.sort((a,b) => new Date(b.date||0) - new Date(a.date||0))[0];
+      if(lastFuel && lastFuel.price_per_liter && lastFuel.price_per_liter > 0) {
+        precoPorLitro = lastFuel.price_per_liter;
+      } else {
+        // Priority 2: Average fuel price
+        const fuelsPrices = fuels.filter(f => f.price_per_liter && f.price_per_liter > 0);
+        if(fuelsPrices.length > 0) {
+          const totalPrice = fuelsPrices.reduce((s,f) => s + f.price_per_liter, 0);
+          precoPorLitro = totalPrice / fuelsPrices.length;
+        }
+      }
+    }
+    
+    // Fallback: Use 6.00 if no price data
+    if(precoPorLitro <= 0) {
+      precoPorLitro = 6.00;
+    }
+    
+    // Calculate fuel cost: consumo_litros * preco_por_litro
+    const fuelCost = consumoLitros * precoPorLitro;
+    
+    if(allData.length >= 999) {
+      showToast('Limite de registros atingido','error');
+      return;
+    }
+    
+    // Show modal for confirmation and optional fuel cost editing
+    showModal(`<h3 class="text-lg font-bold mb-4">✅ Resumo da Viagem</h3>
+      <div class="card-g space-y-3 mb-4">
+        <div><span class="text-xs text-slate-400">Origem → Destino</span><p class="text-sm font-bold">${activeTrip.local_origem} → ${activeTrip.local_destino}</p></div>
+        <div><span class="text-xs text-slate-400">Distância</span><p class="text-sm font-bold text-emerald-500">${distance.toFixed(1)} km</p></div>
+        <div><span class="text-xs text-slate-400">Consumo Estimado</span><p class="text-sm font-bold">${consumoLitros.toFixed(2)} L (${avgConsumption.toFixed(1)} km/L)</p></div>
+        <div><span class="text-xs text-slate-400">Preço/Litro</span><p class="text-sm font-bold">R$ ${precoPorLitro.toFixed(2).replace('.',',')}</p></div>
+        <div class="border-t border-slate-700 pt-3"><span class="text-xs text-slate-400">Custo Combustível Calculado</span><p class="text-sm font-bold text-red-400">R$ ${fuelCost.toFixed(2).replace('.',',')}</p></div>
+      </div>
+      <div class="space-y-3">
+        <div><label class="text-xs text-slate-400">Editar Custo (opcional)</label>
+          <input type="number" id="trip-fuel-cost-edit" class="input-f mt-1" value="${fuelCost.toFixed(2)}" step="0.01" min="0" placeholder="0.00">
+          <p class="text-xs text-slate-500 mt-1">Deixe em branco para manter o valor calculado</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="closeModal()" class="btn-secondary flex-1">❌ Cancelar</button>
+          <button onclick="confirmFinishTrip('${activeTrip.vehicle_id}','${activeTrip.local_origem}','${activeTrip.local_destino}',${activeTrip.km_inicial},${kmFinal},${distance},${timeInMs},${consumoLitros},${precoPorLitro},${fuelCost},'${endTime}')" class="btn-primary flex-1">✅ Confirmar</button>
+        </div>
+      </div>`);
+  } catch(e) {
+    console.error('Erro ao finalizar viagem:', e);
+    showToast('Erro ao finalizar viagem','error');
+  }
+}
+
+async function confirmFinishTrip(vehicleId, origin, destination, kmInit, kmFinal, distance, timeInMs, consumoLitros, precoPorLitro, calculatedFuelCost, endTime) {
+  try {
+    const editedCost = parseFloat(document.getElementById('trip-fuel-cost-edit')?.value);
+    
+    // Use edited cost if provided and valid, otherwise use calculated
+    let finalFuelCost = !isNaN(editedCost) && editedCost >= 0 ? editedCost : calculatedFuelCost;
+    
+    const vehicles = byType('vehicle');
+    const vehicle = vehicles.find(v => v.vehicle_id === vehicleId);
+    
+    if(!vehicle) {
+      showToast('Veículo não encontrado','error');
+      return;
+    }
+    
+    if(allData.length >= 999) {
+      showToast('Limite de registros atingido','error');
+      return;
+    }
+    
+    const r = await window.dataSdk.create({
+      type: 'trip',
+      date: today(),
+      vehicle_id: vehicleId,
+      local_origem: origin,
+      local_destino: destination,
+      data_hora_inicio: activeTrip.data_hora_inicio,
+      data_hora_final: endTime,
+      km_inicial: kmInit,
+      km_final: kmFinal,
+      distancia_percorrida: distance,
+      tempo_total: timeInMs,
+      consumo_medio: consumoLitros,
+      custo_combustivel: finalFuelCost,
+      preco_por_litro: precoPorLitro,
+      month: currentMonth(),
+      status: 'finalizada'
+    });
+    
+    // Update vehicle km
+    if(vehicle && kmFinal > 0) {
+      await window.dataSdk.update({...vehicle, km: kmFinal});
+    }
+    
+    // Clear active trip and timers
+    clearInterval(tripTimer);
+    clearInterval(tripAutoSaveTimer);
+    activeTrip = null;
+    tripStartTime = null;
+    tripTimer = null;
+    tripAutoSaveTimer = null;
+    
+    // Clear localStorage
+    localStorage.removeItem(TRIP_STORAGE_KEY);
+    
+    closeModal();
+    
+    if(r.isOk) {
+      showToast(`✅ Viagem finalizada! ${distance.toFixed(1)} km | ${consumoLitros.toFixed(2)}L | ${fmt(finalFuelCost)}`);
+    } else {
+      showToast('Erro ao salvar viagem','error');
+    }
+  } catch(e) {
+    console.error('Erro ao confirmar finalização:', e);
+    showToast('Erro ao finalizar viagem','error');
+  }
+}
+
+function cancelTrip() {
+  try {
+    // Save current state before canceling
+    if(activeTrip) {
+      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify({...activeTrip, status: 'cancelada'}));
+    }
+    
+    clearInterval(tripTimer);
+    clearInterval(tripAutoSaveTimer);
+    activeTrip = null;
+    tripStartTime = null;
+    tripTimer = null;
+    tripAutoSaveTimer = null;
+    renderPage();
+  } catch(e) {
+    console.error('Erro ao cancelar viagem:', e);
+  }
+}
+
+function editTripFuelCost(tripId, currentCost, currentPrice, currentConsumption) {
+  showModal(`<h3 class="text-lg font-bold mb-4">✏️ Editar Custo de Combustível</h3>
+    <div class="card-g mb-4 space-y-2">
+      <div><span class="text-xs text-slate-400">Consumo</span><p class="text-sm font-bold">${currentConsumption.toFixed(2)} L</p></div>
+      <div><span class="text-xs text-slate-400">Preço/Litro Atual</span><p class="text-sm font-bold">R$ ${currentPrice.toFixed(2).replace('.',',')}</p></div>
+      <div class="border-t border-slate-700 pt-2"><span class="text-xs text-slate-400">Custo Atual</span><p class="text-sm font-bold text-red-400">R$ ${currentCost.toFixed(2).replace('.',',')}</p></div>
+    </div>
+    
+    <div class="space-y-4">
+      <div>
+        <label class="text-xs text-slate-400 block mb-2">Novo Preço por Litro (R$)</label>
+        <input type="number" id="trip-price-edit" class="input-f" value="${currentPrice.toFixed(2)}" step="0.01" min="0.01" placeholder="0.00">
+        <p class="text-xs text-slate-500 mt-1">O custo será recalculado automaticamente</p>
+      </div>
+      
+      <div>
+        <label class="text-xs text-slate-400 block mb-2">Custo do Combustível (R$) <span style="color:#94a3b8">(opcional)</span></label>
+        <input type="number" id="trip-cost-edit" class="input-f" value="${currentCost.toFixed(2)}" step="0.01" min="0" placeholder="0.00">
+        <p class="text-xs text-slate-500 mt-1">Se preenchido, substitui o cálculo automático</p>
+      </div>
+      
+      <div class="bg-slate-800/30 rounded-lg p-3">
+        <p class="text-xs text-slate-400 mb-2">📊 Cálculo Automático:</p>
+        <p class="text-xs">
+          <span id="preview-cost" class="font-bold text-emerald-500">R$ ${(currentConsumption * currentPrice).toFixed(2).replace('.',',')}</span>
+          <span class="text-slate-500"> = </span>
+          <span id="preview-consumption" class="font-bold">${currentConsumption.toFixed(2)}</span>
+          <span class="text-slate-500"> L × </span>
+          <span id="preview-price" class="font-bold">R$ ${currentPrice.toFixed(2).replace('.',',')}</span>
+        </p>
+      </div>
+      
+      <div class="flex gap-2">
+        <button onclick="closeModal()" class="btn-secondary flex-1">❌ Cancelar</button>
+        <button onclick="saveEditedTripFuelCost('${tripId}',${currentConsumption})" class="btn-primary flex-1">✅ Salvar</button>
+      </div>
+    </div>
+  `);
+  
+  // Add real-time calculation preview
+  document.getElementById('trip-price-edit').addEventListener('input', function() {
+    const price = parseFloat(this.value) || currentPrice;
+    const newCost = currentConsumption * price;
+    document.getElementById('preview-cost').textContent = 'R$ ' + newCost.toFixed(2).replace('.', ',');
+    document.getElementById('preview-price').textContent = 'R$ ' + price.toFixed(2).replace('.', ',');
+  });
+}
+
+async function saveEditedTripFuelCost(tripId, currentConsumption) {
+  const rec = allData.find(r => r.__backendId === tripId);
+  if(!rec) {
+    showToast('Viagem não encontrada','error');
+    return;
+  }
+  
+  const editedPrice = parseFloat(document.getElementById('trip-price-edit')?.value);
+  const editedCost = parseFloat(document.getElementById('trip-cost-edit')?.value);
+  
+  // Validate inputs
+  if(isNaN(editedPrice) || editedPrice <= 0) {
+    showToast('Preço por litro inválido','error');
+    return;
+  }
+  
+  // Use manual cost if provided and valid, otherwise calculate
+  let finalCost = !isNaN(editedCost) && editedCost >= 0 ? editedCost : (currentConsumption * editedPrice);
+  
+  // Update trip record
+  const r = await window.dataSdk.update({
+    ...rec,
+    custo_combustivel: finalCost,
+    preco_por_litro: editedPrice
+  });
+  
+  closeModal();
+  
+  if(r.isOk) {
+    showToast(`✅ Custo atualizado para ${fmt(finalCost)}`);
+  } else {
+    showToast('Erro ao salvar alterações','error');
+  }
+}
+
+// ===== MORE MENU =====
+function renderMore() {
+  const items=[
+    {icon:'⛽',label:'Abastecimentos',page:'fuel'},
+    {icon:'📊',label:'Relatórios',page:'reports'},
+    {icon:'🔧',label:'Manutenção',page:'maintenance'},
+    {icon:'🔔',label:'Lembretes',page:'reminders'},
+    {icon:'📅',label:'Histórico',page:'history'},
+  ];
+  return `<div class="fade-in p-4 space-y-3">
+    <h2 class="text-lg font-bold">Mais Opções</h2>
+    ${items.map(i=>`<div class="card-g flex items-center gap-3 cursor-pointer" onclick="navigate('${i.page}')">
+      <span class="text-2xl">${i.icon}</span>
+      <p class="font-semibold text-sm flex-1">${i.label}</p>
+      <i data-lucide="chevron-right" style="width:16px;height:16px;color:#64748b"></i>
+    </div>`).join('')}
+    
+    <!-- Logout Button -->
+    <div class="mt-6 pt-4 border-t border-slate-700">
+      <button onclick="logout()" class="btn-danger w-full flex items-center justify-center gap-2 py-3">
+        <i data-lucide="log-out" style="width:18px;height:18px"></i> Sair da Conta
+      </button>
+    </div>
+  </div>`;
+}
+
+// ===== REPORTS =====
+function renderReports() {
+  const m=currentMonth();
+  const rev=monthRecords('revenue',m).reduce((s,r)=>s+(r.value||0),0);
+  const exp=monthRecords('expense',m).reduce((s,r)=>s+(r.value||0),0);
+  const fuel=monthRecords('fuel',m).reduce((s,r)=>s+(r.value||0),0);
+  const profit=rev-exp;
+  const totalKm=monthRecords('revenue',m).reduce((s,r)=>s+(r.km||0),0);
+  const costPerKm=totalKm>0?(exp/totalKm):0;
+
+  // Category breakdown
+  const cats={};monthRecords('expense',m).forEach(e=>{cats[e.category||'Outros']=(cats[e.category||'Outros']||0)+(e.value||0);});
+  const maxCat=Math.max(...Object.values(cats),1);
+
+  const months=[];
+  for(let i=5;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);}
+  const chartData=months.map(mo=>({
+    month:mo.split('-')[1]+'/'+mo.split('-')[0].slice(2),
+    rev:monthRecords('revenue',mo).reduce((s,r)=>s+(r.value||0),0),
+    exp:monthRecords('expense',mo).reduce((s,r)=>s+(r.value||0),0),
+  }));
+  const maxChart=Math.max(...chartData.map(c=>Math.max(c.rev,c.exp)),1);
+
+  // Get selected month for monthly summary
+  const selectedMonthKey = window.selectedReportMonth || m;
+
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center gap-2">
+      <button onclick="navigate('more')" class="text-slate-400"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></button>
+      <h2 class="text-lg font-bold">📊 Relatórios</h2>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="card-accent"><p class="text-xs text-emerald-100">Receita</p><p class="text-lg font-bold text-white">${fmt(rev)}</p></div>
+      <div class="card-g" style="background:linear-gradient(135deg,#dc2626,#ef4444)"><p class="text-xs text-red-100">Custos</p><p class="text-lg font-bold text-white">${fmt(exp)}</p></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="card-g"><p class="text-xs text-slate-400">Lucro Líquido</p><p class="text-lg font-bold ${profit>=0?'text-emerald-500':'text-red-400'}">${fmt(profit)}</p></div>
+      <div class="card-g"><p class="text-xs text-slate-400">Custo/KM</p><p class="text-lg font-bold">${costPerKm>0?'R$ '+costPerKm.toFixed(2):'--'}</p></div>
+    </div>
+
+    <!-- Monthly Summary Section -->
+    <div class="card-g space-y-4">
+      <div class="flex items-center justify-between mb-4">
+        <p class="text-sm font-semibold">📅 Resumo Mensal</p>
+      </div>
+      
+      <!-- Month Selector -->
+      <div>
+        <label class="text-xs text-slate-400 block mb-2">Selecione um mês</label>
+        <div class="grid grid-cols-3 gap-2">
+          ${['01','02','03','04','05','06','07','08','09','10','11','12'].map(mo => {
+            const monthKey = `${new Date().getFullYear()}-${mo}`;
+            const isSelected = selectedMonthKey === monthKey;
+            const monthNames = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+            return `<button onclick="selectReportMonth('${monthKey}')" class="btn-secondary text-xs py-2 text-center transition-all ${isSelected?'bg-emerald-600 border-emerald-600 text-white':'border-slate-600'}">${monthNames[parseInt(mo)-1]}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      
+      <!-- Dynamic Monthly Data -->
+      <div id="monthly-summary" class="space-y-3">
+        ${generateMonthlySummary(selectedMonthKey)}
+      </div>
+      
+      <!-- PDF Download Button -->
+      <button onclick="downloadMonthlyPDF('${selectedMonthKey}')" class="btn-primary w-full flex items-center justify-center gap-2 mt-4">
+        <i data-lucide="download" style="width:16px;height:16px"></i> Baixar Relatório em PDF
+      </button>
+    </div>
+
+    <!-- Categories -->
+    ${Object.keys(cats).length>0?`<div class="card-g">
+      <p class="text-sm font-semibold mb-3">Gastos por Categoria</p>
+      ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="mb-2">
+        <div class="flex justify-between text-xs mb-1"><span class="text-slate-400">${c}</span><span class="font-bold">${fmt(v)}</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${(v/maxCat*100)}%;background:${c==='Combustível'?'#f59e0b':c==='Manutenção'?'#3b82f6':c==='Alimentação'?'#ec4899':'#8b5cf6'}"></div></div>
+      </div>`).join('')}
+    </div>`:''}
+  </div>`;
+}
+
+function generateMonthlySummary(monthKey) {
+  const revenues = monthRecords('revenue', monthKey).filter(r => (r.month || r.date?.substring(0, 7)) === monthKey);
+  const expenses = monthRecords('expense', monthKey).filter(r => (r.month || r.date?.substring(0, 7)) === monthKey);
+  const fuels = monthRecords('fuel', monthKey).filter(r => (r.date?.substring(0, 7)) === monthKey);
+  const maintenances = monthRecords('maintenance', monthKey).filter(r => (r.date?.substring(0, 7)) === monthKey);
+  const workdays = monthRecords('workday', monthKey).filter(r => r.date?.substring(0, 7) === monthKey);
+  const trips = monthRecords('trip', monthKey).filter(r => r.date?.substring(0, 7) === monthKey);
+
+  // Financial
+  const totalRev = revenues.reduce((s,r) => s + (r.value||0), 0);
+  const totalExp = expenses.reduce((s,r) => s + (r.value||0), 0);
+  const fuelCost = fuels.reduce((s,r) => s + (r.value||0), 0);
+  const maintCost = maintenances.reduce((s,r) => s + (r.value||0), 0);
+  const operationalCost = expenses.filter(e => e.category !== 'Combustível' && e.category !== 'Manutenção').reduce((s,e) => s + (e.value||0), 0);
+  const netProfit = totalRev - totalExp;
+
+  // Operational
+  const totalKm = revenues.reduce((s,r) => s + (r.km||0), 0) + trips.reduce((s,t) => s + (t.distancia_percorrida||0), 0);
+  const totalHours = revenues.reduce((s,r) => s + (r.hours||0), 0) + workdays.reduce((s,w) => {
+    if(w.start_time && w.end_time) {
+      const ms = new Date(w.end_time) - new Date(w.start_time);
+      return s + (ms / 3600000);
+    }
+    return s;
+  }, 0);
+  const workdaysCount = workdays.length;
+
+  // Efficiency
+  const avgConsumption = fuels.length >= 2 ? calculateAvgConsumption(fuels) : 7;
+  const costPerKm = totalKm > 0 ? (totalExp / totalKm) : 0;
+  const revenuePerKm = totalKm > 0 ? (totalRev / totalKm) : 0;
+  const revenuePerHour = totalHours > 0 ? (totalRev / totalHours) : 0;
+
+  // Performance
+  const dailyData = {};
+  revenues.forEach(r => {
+    if(!dailyData[r.date]) dailyData[r.date] = 0;
+    dailyData[r.date] += r.value||0;
+  });
+  
+  const days = Object.entries(dailyData).sort((a,b) => b[1] - a[1]);
+  const bestDay = days[0]?`${days[0][0]}: ${fmt(days[0][1])}`:'-';
+  const worstDay = days[days.length-1]?`${days[days.length-1][0]}: ${fmt(days[days.length-1][1])}`:'-';
+  const avgDailyRevenue = workdaysCount > 0 ? (totalRev / workdaysCount) : 0;
+  const workdayRate = workdaysCount > 0 ? ((workdaysCount / 30) * 100) : 0;
+
+  // Fuel
+  const avgFuelPrice = fuels.length > 0 ? (fuelCost / fuels.reduce((s,f) => s + (f.liters||0), 0)) : 0;
+  const fuelImpactPercent = totalExp > 0 ? ((fuelCost / totalExp) * 100) : 0;
+
+  // Vehicle
+  const totalVehicleCost = fuelCost + maintCost;
+
+  return `
+    <!-- Financeiro -->
+    <div class="bg-slate-800/30 rounded-lg p-3 space-y-2">
+      <p class="text-xs font-semibold text-emerald-400">💰 Financeiro</p>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div><span class="text-slate-400">Entradas:</span> <span class="font-bold text-emerald-500">${fmt(totalRev)}</span></div>
+        <div><span class="text-slate-400">Saídas:</span> <span class="font-bold text-red-400">${fmt(totalExp)}</span></div>
+        <div><span class="text-slate-400">Lucro Líquido:</span> <span class="font-bold ${netProfit>=0?'text-emerald-500':'text-red-400'}">${fmt(netProfit)}</span></div>
+        <div><span class="text-slate-400">Combustível:</span> <span class="font-bold text-orange-400">${fmt(fuelCost)}</span></div>
+        <div><span class="text-slate-400">Manutenção:</span> <span class="font-bold text-blue-400">${fmt(maintCost)}</span></div>
+        <div><span class="text-slate-400">Operacional:</span> <span class="font-bold text-purple-400">${fmt(operationalCost)}</span></div>
+      </div>
+    </div>
+
+    <!-- Operacional -->
+    <div class="bg-slate-800/30 rounded-lg p-3 space-y-2">
+      <p class="text-xs font-semibold text-blue-400">📍 Operacional</p>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div><span class="text-slate-400">KM Rodados:</span> <span class="font-bold">${totalKm.toFixed(1)} km</span></div>
+        <div><span class="text-slate-400">Horas Trabalhadas:</span> <span class="font-bold">${totalHours.toFixed(1)}h</span></div>
+        <div><span class="text-slate-400">Dias Trabalhados:</span> <span class="font-bold">${workdaysCount}</span></div>
+      </div>
+    </div>
+
+    <!-- Eficiência -->
+    <div class="bg-slate-800/30 rounded-lg p-3 space-y-2">
+      <p class="text-xs font-semibold text-cyan-400">⚡ Eficiência</p>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div><span class="text-slate-400">Consumo Médio:</span> <span class="font-bold">${avgConsumption.toFixed(1)} km/L</span></div>
+        <div><span class="text-slate-400">Custo/KM:</span> <span class="font-bold text-red-400">R$ ${costPerKm.toFixed(3)}</span></div>
+        <div><span class="text-slate-400">Ganho/KM:</span> <span class="font-bold text-emerald-500">R$ ${revenuePerKm.toFixed(2)}</span></div>
+        <div><span class="text-slate-400">Ganho/Hora:</span> <span class="font-bold text-emerald-500">R$ ${revenuePerHour.toFixed(2)}</span></div>
+      </div>
+    </div>
+
+    <!-- Performance -->
+    <div class="bg-slate-800/30 rounded-lg p-3 space-y-2">
+      <p class="text-xs font-semibold text-yellow-400">🎯 Performance</p>
+      <div class="space-y-1 text-xs">
+        <div><span class="text-slate-400">Melhor Dia:</span> <span class="font-bold text-emerald-500">${bestDay}</span></div>
+        <div><span class="text-slate-400">Pior Dia:</span> <span class="font-bold text-red-400">${worstDay}</span></div>
+        <div><span class="text-slate-400">Ganho Médio/Dia:</span> <span class="font-bold">${fmt(avgDailyRevenue)}</span></div>
+        <div><span class="text-slate-400">Taxa Dias Trabalhados:</span> <span class="font-bold">${workdayRate.toFixed(1)}%</span></div>
+      </div>
+    </div>
+
+    <!-- Combustível -->
+    <div class="bg-slate-800/30 rounded-lg p-3 space-y-2">
+      <p class="text-xs font-semibold text-orange-400">⛽ Combustível</p>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div><span class="text-slate-400">Preço Médio/L:</span> <span class="font-bold">R$ ${avgFuelPrice.toFixed(2)}</span></div>
+        <div><span class="text-slate-400">Impacto no Lucro:</span> <span class="font-bold">${fuelImpactPercent.toFixed(1)}%</span></div>
+      </div>
+    </div>
+
+    <!-- Veículo -->
+    <div class="bg-slate-800/30 rounded-lg p-3 space-y-2">
+      <p class="text-xs font-semibold text-indigo-400">🚗 Veículo</p>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div><span class="text-slate-400">Custo Acumulado:</span> <span class="font-bold text-red-400">${fmt(totalVehicleCost)}</span></div>
+      </div>
+    </div>
+  `;
+}
+
+function calculateAvgConsumption(fuels) {
+  const sorted = fuels.filter(f => f.km && f.liters).sort((a,b) => a.km - b.km);
+  if(sorted.length < 2) return 7;
+  let totalKm = 0, totalL = 0;
+  for(let i = 1; i < sorted.length; i++) {
+    totalKm += sorted[i].km - sorted[i-1].km;
+    totalL += sorted[i].liters;
+  }
+  return totalL > 0 ? (totalKm / totalL) : 7;
+}
+
+function selectReportMonth(monthKey) {
+  window.selectedReportMonth = monthKey;
+  renderPage();
+}
+
+function downloadMonthlyPDF(monthKey) {
+  const [year, month] = monthKey.split('-');
+  const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const monthName = monthNames[parseInt(month) - 1];
+  
+  // Get data for selected month
+  const revenues = monthRecords('revenue', monthKey).filter(r => (r.month || r.date?.substring(0, 7)) === monthKey);
+  const expenses = monthRecords('expense', monthKey).filter(r => (r.month || r.date?.substring(0, 7)) === monthKey);
+  const fuels = monthRecords('fuel', monthKey).filter(r => r.date?.substring(0, 7) === monthKey);
+  const maintenances = monthRecords('maintenance', monthKey).filter(r => r.date?.substring(0, 7) === monthKey);
+  const workdays = monthRecords('workday', monthKey).filter(r => r.date?.substring(0, 7) === monthKey);
+
+  // Calculate all metrics
+  const totalRev = revenues.reduce((s,r) => s + (r.value||0), 0);
+  const totalExp = expenses.reduce((s,r) => s + (r.value||0), 0);
+  const fuelCost = fuels.reduce((s,r) => s + (r.value||0), 0);
+  const maintCost = maintenances.reduce((s,r) => s + (r.value||0), 0);
+  const operationalCost = expenses.filter(e => e.category !== 'Combustível' && e.category !== 'Manutenção').reduce((s,e) => s + (e.value||0), 0);
+  const netProfit = totalRev - totalExp;
+
+  const totalKm = revenues.reduce((s,r) => s + (r.km||0), 0);
+  const totalHours = revenues.reduce((s,r) => s + (r.hours||0), 0);
+  const workdaysCount = workdays.length;
+
+  const avgConsumption = fuels.length >= 2 ? calculateAvgConsumption(fuels) : 7;
+  const costPerKm = totalKm > 0 ? (totalExp / totalKm) : 0;
+  const revenuePerKm = totalKm > 0 ? (totalRev / totalKm) : 0;
+  const revenuePerHour = totalHours > 0 ? (totalRev / totalHours) : 0;
+
+  const dailyData = {};
+  revenues.forEach(r => {
+    if(!dailyData[r.date]) dailyData[r.date] = 0;
+    dailyData[r.date] += r.value||0;
+  });
+  
+  const days = Object.entries(dailyData).sort((a,b) => b[1] - a[1]);
+  const bestDay = days[0]?`${days[0][0]}: ${fmt(days[0][1])}`:'-';
+  const worstDay = days[days.length-1]?`${days[days.length-1][0]}: ${fmt(days[days.length-1][1])}`:'-';
+  const avgDailyRevenue = workdaysCount > 0 ? (totalRev / workdaysCount) : 0;
+  const workdayRate = workdaysCount > 0 ? ((workdaysCount / 30) * 100) : 0;
+
+  const avgFuelPrice = fuels.length > 0 ? (fuelCost / fuels.reduce((s,f) => s + (f.liters||0), 0)) : 0;
+  const fuelImpactPercent = totalExp > 0 ? ((fuelCost / totalExp) * 100) : 0;
+  const totalVehicleCost = fuelCost + maintCost;
+
+  // Create PDF content using html2canvas and jsPDF approach via data URI
+  const pdfContent = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório ${monthName}/${year}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+    h1 { color: #059669; text-align: center; border-bottom: 3px solid #059669; padding-bottom: 10px; }
+    h2 { color: #0f172a; margin-top: 20px; font-size: 16px; background: #e2e8f0; padding: 8px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #059669; color: white; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #ddd; }
+    tr:nth-child(even) { background: #f5f5f5; }
+    .value { text-align: right; font-weight: bold; }
+    .positive { color: #059669; }
+    .negative { color: #dc2626; }
+    .summary-box { background: #f0fdf4; border-left: 4px solid #059669; padding: 12px; margin: 10px 0; border-radius: 4px; }
+    .footer { margin-top: 30px; text-align: center; color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Relatório Mensal - ${monthName}/${year}</h1>
+  
+  <h2>💰 Financeiro</h2>
+  <table>
+    <tr><td>Total de Entradas</td><td class="value positive">R$ ${totalRev.toFixed(2).replace('.',',')}</td></tr>
+    <tr><td>Total de Saídas</td><td class="value negative">R$ ${totalExp.toFixed(2).replace('.',',')}</td></tr>
+    <tr><td>Lucro Líquido</td><td class="value ${netProfit >= 0 ? 'positive' : 'negative'}">R$ ${netProfit.toFixed(2).replace('.',',')}</td></tr>
+    <tr><td>Custo com Combustível</td><td class="value negative">R$ ${fuelCost.toFixed(2).replace('.',',')}</td></tr>
+    <tr><td>Custo com Manutenção</td><td class="value negative">R$ ${maintCost.toFixed(2).replace('.',',')}</td></tr>
+    <tr><td>Custo Operacional Total</td><td class="value negative">R$ ${operationalCost.toFixed(2).replace('.',',')}</td></tr>
+  </table>
+
+  <h2>📍 Operacional</h2>
+  <table>
+    <tr><td>KM Rodados no Mês</td><td class="value">${totalKm.toFixed(1)} km</td></tr>
+    <tr><td>Dias Trabalhados</td><td class="value">${workdaysCount}</td></tr>
+    <tr><td>Horas Trabalhadas</td><td class="value">${totalHours.toFixed(1)}h</td></tr>
+  </table>
+
+  <h2>⚡ Eficiência</h2>
+  <table>
+    <tr><td>Consumo Médio</td><td class="value">${avgConsumption.toFixed(1)} km/L</td></tr>
+    <tr><td>Custo por KM</td><td class="value negative">R$ ${costPerKm.toFixed(3)}</td></tr>
+    <tr><td>Ganho por KM</td><td class="value positive">R$ ${revenuePerKm.toFixed(2)}</td></tr>
+    <tr><td>Ganho por Hora</td><td class="value positive">R$ ${revenuePerHour.toFixed(2)}</td></tr>
+  </table>
+
+  <h2>🎯 Performance</h2>
+  <table>
+    <tr><td>Melhor Dia do Mês</td><td class="value positive">${bestDay}</td></tr>
+    <tr><td>Pior Dia do Mês</td><td class="value negative">${worstDay}</td></tr>
+    <tr><td>Média de Ganho por Dia</td><td class="value positive">R$ ${avgDailyRevenue.toFixed(2).replace('.',',')}</td></tr>
+    <tr><td>Taxa de Dias Trabalhados</td><td class="value">${workdayRate.toFixed(1)}%</td></tr>
+  </table>
+
+  <h2>⛽ Combustível</h2>
+  <table>
+    <tr><td>Preço Médio por Litro</td><td class="value">R$ ${avgFuelPrice.toFixed(2).replace('.',',')}</td></tr>
+    <tr><td>Impacto do Combustível no Lucro</td><td class="value negative">${fuelImpactPercent.toFixed(1)}%</td></tr>
+  </table>
+
+  <h2>🚗 Veículo</h2>
+  <table>
+    <tr><td>Custo Acumulado do Veículo</td><td class="value negative">R$ ${totalVehicleCost.toFixed(2).replace('.',',')}</td></tr>
+  </table>
+
+  <div class="footer">
+    <p>Gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}</p>
+    <p>Driver Finance Pro - Sistema de Gestão Veicular</p>
+  </div>
+</body>
+</html>
+  `;
+
+  // Create and download
+  const blob = new Blob([pdfContent], { type: 'text/html' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Relatorio_${monthName}_${year}.html`;
+  document.body.appendChild(a);
+  a.click();
+  window.URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+  
+  showToast(`Relatório de ${monthName}/${year} baixado!`);
+}
+
+// ===== MAINTENANCE =====
+function renderMaintenance() {
+  const maints=byType('maintenance').sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const vehicles=byType('vehicle');
+
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center gap-2">
+      <button onclick="navigate('more')" class="text-slate-400"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></button>
+      <h2 class="text-lg font-bold">🔧 Manutenção</h2>
+      <button onclick="openMaintenanceModal()" class="btn-primary text-sm px-3 py-2 ml-auto">+ Registrar</button>
+    </div>
+
+    <!-- Wear Bars -->
+    <div class="card-g">
+      <p class="text-sm font-semibold mb-3">Vida Útil dos Componentes</p>
+      ${['Pneus','Freios','Correia'].map(item=>{
+        const rec=maints.filter(m=>m.maint_type===item);
+        const last=rec.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0))[0];
+        const pct=last?Math.max(0,Math.min(100,100-((Date.now()-new Date(last.date).getTime())/(90*24*60*60*1000)*100))):0;
+        const color=pct>60?'#10b981':pct>30?'#f59e0b':'#ef4444';
+        return `<div class="mb-3">
+          <div class="flex justify-between text-xs mb-1"><span class="text-slate-400">${item}</span><span style="color:${color}">${pct>0?Math.round(pct)+'%':'Sem registro'}</span></div>
+          <div class="wear-bar"><div class="wear-fill" style="width:${pct}%;background:${color}"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <!-- Oil Change Alerts -->
+    ${(() => {
+      const oilRecords = maints.filter(m => m.maint_type === 'Óleo');
+      const lastOil = oilRecords.sort((a,b) => new Date(b.date||0) - new Date(a.date||0))[0];
+      
+      if(lastOil && lastOil.km_ultima_troca && lastOil.vida_util_oleo_km) {
+        const currentVehicleKm = vehicles.find(v => v.vehicle_id === lastOil.vehicle_id)?.km || lastOil.km_ultima_troca;
+        const kmProxima = lastOil.km_ultima_troca + lastOil.vida_util_oleo_km;
+        const kmRestantes = kmProxima - currentVehicleKm;
+        
+        let alertIcon = '🟢';
+        let alertMessage = '';
+        let alertColor = '#10b981';
+        
+        if(kmRestantes <= 0) {
+          alertIcon = '🔴';
+          alertMessage = `Troca de óleo ATRASADA em ${Math.abs(kmRestantes)} km`;
+          alertColor = '#ef4444';
+        } else if(kmRestantes <= 100) {
+          alertIcon = '😵‍💫';
+          alertMessage = `Faltam ${kmRestantes} km para troca de óleo (URGENTE)`;
+          alertColor = '#ef4444';
+        } else if(kmRestantes <= 200) {
+          alertIcon = '😬';
+          alertMessage = `Faltam ${kmRestantes} km para próxima troca`;
+          alertColor = '#f59e0b';
+        } else {
+          alertIcon = '✅';
+          alertMessage = `Faltam ${kmRestantes} km para próxima troca`;
+          alertColor = '#10b981';
+        }
+        
+        return `<div class="card-g" style="border-left:4px solid ${alertColor}">
+          <p class="text-sm font-semibold mb-2">${alertIcon} Próxima Troca de Óleo</p>
+          <p class="text-sm text-slate-300">${alertMessage}</p>
+          <p class="text-xs text-slate-400 mt-2">Última: ${lastOil.date} ${lastOil.time?'às '+lastOil.time:''} • KM: ${lastOil.km_ultima_troca}</p>
+        </div>`;
+      }
+      return '';
+    })()}
+
+    ${maints.length===0?'<div class="card-g text-center py-8 text-slate-400">Nenhuma manutenção registrada</div>':''}
+    <p class="text-sm font-semibold mt-4 mb-2">📋 Histórico de Manutenções</p>
+    ${maints.map(m=>{
+      const veh=vehicles.find(v=>v.vehicle_id===m.vehicle_id);
+      let oilStatus = '';
+      
+      if(m.maint_type === 'Óleo' && m.km_ultima_troca && m.vida_util_oleo_km) {
+        const currentKm = veh?.km || m.km_ultima_troca;
+        const kmProxima = m.km_ultima_troca + m.vida_util_oleo_km;
+        const kmRestantes = kmProxima - currentKm;
+        
+        if(kmRestantes <= 0) {
+          oilStatus = `<span style="color:#ef4444; font-size:12px">🔴 Atrasada ${Math.abs(kmRestantes)} km</span>`;
+        } else if(kmRestantes <= 100) {
+          oilStatus = `<span style="color:#ef4444; font-size:12px">😵‍💫 ${kmRestantes} km (URGENTE)</span>`;
+        } else if(kmRestantes <= 200) {
+          oilStatus = `<span style="color:#f59e0b; font-size:12px">😬 ${kmRestantes} km até próxima</span>`;
+        } else {
+          oilStatus = `<span style="color:#10b981; font-size:12px">✅ ${kmRestantes} km até próxima</span>`;
+        }
+      }
+      
+      return `<div class="card-g flex justify-between items-start">
+        <div class="flex-1">
+          <p class="font-semibold text-sm">${m.maint_type||'Manutenção'}</p>
+          <p class="text-xs text-slate-400">${m.date||''} ${m.time?'às '+m.time:''} • ${m.description||''} • ${m.maint_km||0}km ${veh?'('+veh.vehicle_name+')':''}</p>
+          ${oilStatus?`<div class="mt-1">${oilStatus}</div>`:''}
+        </div>
+        <div class="text-right flex gap-2">
+          <button onclick="openMaintenanceEditModal({__backendId:'${m.__backendId}',vehicle_id:'${m.vehicle_id}',maint_type:'${m.maint_type}',value:${m.value||0},maint_km:${m.maint_km||0},description:'${m.description||''}',km_ultima_troca:${m.km_ultima_troca||0},vida_util_oleo_km:${m.vida_util_oleo_km||0},date:'${m.date||''}',time:'${m.time||'12:00'}'})" class="text-xs text-emerald-400">Editar</button>
+          <button onclick="deleteRecord('${m.__backendId}','maintenance')" class="text-xs text-red-400">Remover</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function openMaintenanceModal() {
+  const vehicles=byType('vehicle');
+  showModal(`<h3 class="text-lg font-bold mb-4">🔧 Nova Manutenção</h3>
+    <div class="space-y-3">
+      ${vehicles.length>0?`<div><label class="text-xs text-slate-400">Veículo</label>
+        <select id="m-vehicle" class="input-f mt-1">${vehicles.map(v=>`<option value="${v.vehicle_id}">${v.vehicle_name}</option>`).join('')}</select></div>`:''}
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Data</label><input type="date" id="m-date" class="input-f mt-1" value="${today()}"></div>
+        <div><label class="text-xs text-slate-400">Hora</label><input type="time" id="m-time" class="input-f mt-1" value="12:00"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Tipo de Manutenção</label>
+        <select id="m-type" class="input-f mt-1" onchange="updateMaintenanceFields()">
+          <option value="Pneus">🛞 Pneus</option>
+          <option value="Freios">🔴 Freios</option>
+          <option value="Correia">⚙️ Correia</option>
+          <option value="Óleo">🛢️ Óleo</option>
+          <option value="Outro">📋 Outro</option>
+        </select>
+      </div>
+      <div id="oil-fields" style="display:none" class="space-y-3">
+        <div><label class="text-xs text-slate-400">Vida Útil do Óleo (KM) <span style="color:#ef4444">*</span></label><input type="number" id="m-oil-life" class="input-f mt-1" placeholder="10000" step="1000"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Valor (R$)</label><input type="number" id="m-val" class="input-f mt-1" step="0.01" placeholder="200.00"></div>
+      <div><label class="text-xs text-slate-400">KM Atual do Veículo <span style="color:#ef4444">*</span></label><input type="number" id="m-km" class="input-f mt-1" placeholder="45000" required></div>
+      <div><label class="text-xs text-slate-400">Descrição</label><input id="m-desc" class="input-f mt-1" placeholder="Ex: Troca de pneus"></div>
+      <button onclick="saveMaintenance()" class="btn-primary w-full">✅ Salvar Manutenção</button>
+      <p class="text-xs text-slate-500 text-center">* Campos obrigatórios</p>
+    </div>`);
+}
+
+function updateMaintenanceFields() {
+  const type=document.getElementById('m-type').value;
+  const oilFields=document.getElementById('oil-fields');
+  if(type==='Óleo'){
+    oilFields.style.display='block';
+  }else{
+    oilFields.style.display='none';
+  }
+}
+
+async function saveMaintenance() {
+  const type=document.getElementById('m-type').value;
+  const km=parseFloat(document.getElementById('m-km').value)||0;
+  const vehicles=byType('vehicle');
+  const vid=document.getElementById('m-vehicle')?.value||'';
+  const date=document.getElementById('m-date')?.value||today();
+  const time=document.getElementById('m-time')?.value||'12:00';
+  
+  // Validate required fields
+  if(km <= 0) {
+    showToast('KM Atual é obrigatório e deve ser maior que 0','error');
+    return;
+  }
+  
+  // Validate oil life if type is Óleo
+  if(type==='Óleo') {
+    const oilLife=parseFloat(document.getElementById('m-oil-life').value)||0;
+    if(oilLife <= 0) {
+      showToast('Vida Útil do Óleo é obrigatória','error');
+      return;
+    }
+  }
+  
+  const data={
+    type:'maintenance',date:date,time:time,maint_type:type,
+    value:parseFloat(document.getElementById('m-val').value)||0,
+    maint_km:km,description:document.getElementById('m-desc').value,
+    vehicle_id:vid,month:currentMonth()
+  };
+  
+  // Add oil-specific fields
+  if(type==='Óleo') {
+    data.km_ultima_troca=km;
+    data.vida_util_oleo_km=parseFloat(document.getElementById('m-oil-life').value)||0;
+    data.km_proxima_troca=km+data.vida_util_oleo_km;
+    data.km_restantes=data.km_proxima_troca-km;
+  }
+  
+  if(allData.length>=999){
+    showToast('Limite de registros atingido','error');
+    return;
+  }
+  
+  const r=await window.dataSdk.create(data);
+  
+  // Also create expense record
+  if(data.value>0&&allData.length<998){
+    await window.dataSdk.create({
+      type:'expense',
+      date:date,
+      time:time,
+      category:'Manutenção',
+      value:data.value,
+      description:type+' - '+(data.description||''),
+      month:currentMonth()
+    });
+  }
+  
+  // Update vehicle km
+  const veh=vehicles.find(v=>v.vehicle_id===vid);
+  if(veh&&km>0){
+    await window.dataSdk.update({...veh,km});
+  }
+  
+  if(r.isOk){
+    closeModal();
+    showToast(`✅ ${type} registrada!`);
+  }else{
+    showToast('Erro ao salvar manutenção','error');
+  }
+}
+
+function openMaintenanceEditModal(m) {
+  const vehicles=byType('vehicle');
+  showModal(`<h3 class="text-lg font-bold mb-4">🔧 Editar Manutenção</h3>
+    <div class="space-y-3">
+      ${vehicles.length>0?`<div><label class="text-xs text-slate-400">Veículo</label>
+        <select id="m-vehicle-edit" class="input-f mt-1">${vehicles.map(v=>`<option value="${v.vehicle_id}" ${v.vehicle_id===m.vehicle_id?'selected':''}>${v.vehicle_name}</option>`).join('')}</select></div>`:''}
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-slate-400">Data</label><input type="date" id="m-date-edit" class="input-f mt-1" value="${m.date||today()}"></div>
+        <div><label class="text-xs text-slate-400">Hora</label><input type="time" id="m-time-edit" class="input-f mt-1" value="${m.time||'12:00'}"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Tipo de Manutenção</label>
+        <select id="m-type-edit" class="input-f mt-1" onchange="updateMaintenanceEditFields()">
+          <option value="Pneus" ${m.maint_type==='Pneus'?'selected':''}>🛞 Pneus</option>
+          <option value="Freios" ${m.maint_type==='Freios'?'selected':''}>🔴 Freios</option>
+          <option value="Correia" ${m.maint_type==='Correia'?'selected':''}>⚙️ Correia</option>
+          <option value="Óleo" ${m.maint_type==='Óleo'?'selected':''}>🛢️ Óleo</option>
+          <option value="Outro" ${m.maint_type==='Outro'?'selected':''}>📋 Outro</option>
+        </select>
+      </div>
+      <div id="oil-fields-edit" style="display:${m.maint_type==='Óleo'?'block':'none'}" class="space-y-3">
+        <div><label class="text-xs text-slate-400">Vida Útil do Óleo (KM) <span style="color:#ef4444">*</span></label><input type="number" id="m-oil-life-edit" class="input-f mt-1" placeholder="10000" step="1000" value="${m.vida_util_oleo_km||0}"></div>
+      </div>
+      <div><label class="text-xs text-slate-400">Valor (R$)</label><input type="number" id="m-val-edit" class="input-f mt-1" step="0.01" value="${m.value||0}"></div>
+      <div><label class="text-xs text-slate-400">KM Atual do Veículo <span style="color:#ef4444">*</span></label><input type="number" id="m-km-edit" class="input-f mt-1" value="${m.maint_km||0}" required></div>
+      <div><label class="text-xs text-slate-400">Descrição</label><input id="m-desc-edit" class="input-f mt-1" value="${m.description||''}"></div>
+      <button onclick="saveMaintenanceEdit('${m.__backendId}')" class="btn-primary w-full">✅ Atualizar</button>
+    </div>`);
+}
+
+function updateMaintenanceEditFields() {
+  const type=document.getElementById('m-type-edit').value;
+  const oilFields=document.getElementById('oil-fields-edit');
+  if(type==='Óleo'){
+    oilFields.style.display='block';
+  }else{
+    oilFields.style.display='none';
+  }
+}
+
+async function saveMaintenanceEdit(id) {
+  const rec=allData.find(r=>r.__backendId===id);
+  if(!rec){showToast('Registro não encontrado','error');return;}
+  
+  const type=document.getElementById('m-type-edit').value;
+  const km=parseFloat(document.getElementById('m-km-edit').value)||0;
+  const vehicles=byType('vehicle');
+  const vid=document.getElementById('m-vehicle-edit')?.value||rec.vehicle_id||'';
+  const date=document.getElementById('m-date-edit')?.value||rec.date||today();
+  const time=document.getElementById('m-time-edit')?.value||rec.time||'12:00';
+  
+  if(km <= 0) {
+    showToast('KM Atual é obrigatório','error');
+    return;
+  }
+  
+  if(type==='Óleo') {
+    const oilLife=parseFloat(document.getElementById('m-oil-life-edit').value)||0;
+    if(oilLife <= 0) {
+      showToast('Vida Útil do Óleo é obrigatória','error');
+      return;
+    }
+  }
+  
+  const data={
+    ...rec,
+    date:date,
+    time:time,
+    maint_type:type,
+    value:parseFloat(document.getElementById('m-val-edit').value)||0,
+    maint_km:km,
+    description:document.getElementById('m-desc-edit').value,
+    vehicle_id:vid
+  };
+  
+  if(type==='Óleo') {
+    data.km_ultima_troca=km;
+    data.vida_util_oleo_km=parseFloat(document.getElementById('m-oil-life-edit').value)||0;
+    data.km_proxima_troca=km+data.vida_util_oleo_km;
+    data.km_restantes=data.km_proxima_troca-km;
+  }
+  
+  const r=await window.dataSdk.update(data);
+  
+  // Update vehicle km
+  const veh=vehicles.find(v=>v.vehicle_id===vid);
+  if(veh&&km>0){
+    await window.dataSdk.update({...veh,km});
+  }
+  
+  if(r.isOk){
+    closeModal();
+    showToast('Manutenção atualizada!');
+  }else{
+    showToast('Erro ao atualizar','error');
+  }
+}
+
+// ===== REMINDERS =====
+function renderReminders() {
+  const reminders=byType('reminder').sort((a,b)=>new Date(a.reminder_date||0)-new Date(b.reminder_date||0));
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center gap-2">
+      <button onclick="navigate('more')" class="text-slate-400"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></button>
+      <h2 class="text-lg font-bold">🔔 Lembretes</h2>
+      <button onclick="openReminderModal()" class="btn-primary text-sm px-3 py-2 ml-auto">+ Novo</button>
+    </div>
+    ${reminders.length===0?'<div class="card-g text-center py-8 text-slate-400">Nenhum lembrete</div>':''}
+    ${reminders.map(r=>{
+      const overdue=r.reminder_date&&new Date(r.reminder_date)<new Date()&&!r.reminder_done;
+      return `<div class="card-g flex items-center gap-3 ${overdue?'border border-red-500/50':''}">
+        <button onclick="toggleReminder('${r.__backendId}')" class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${r.reminder_done?'bg-emerald-500 border-emerald-500':'border-slate-500'}">
+          ${r.reminder_done?'<i data-lucide="check" style="width:12px;height:12px;color:#fff"></i>':''}
+        </button>
+        <div class="flex-1">
+          <p class="text-sm font-semibold ${r.reminder_done?'line-through text-slate-500':''}">${r.reminder_text||''}</p>
+          <p class="text-xs ${overdue?'text-red-400':'text-slate-400'}">${r.reminder_date||''} ${overdue?'⚠️ Atrasado':''}</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openReminderEditModal({__backendId:'${r.__backendId}',reminder_text:'${r.reminder_text}',reminder_date:'${r.reminder_date}',reminder_done:${r.reminder_done||false}})" class="text-xs text-emerald-400">Editar</button>
+          <button onclick="deleteRecord('${r.__backendId}','reminder')" class="text-xs text-red-400">✕</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function openReminderModal() {
+  showModal(`<h3 class="text-lg font-bold mb-4">🔔 Novo Lembrete</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Descrição</label>
+        <select id="rem-text" class="input-f mt-1"><option>Trocar óleo</option><option>Manutenção preventiva</option><option>Renovar seguro</option><option>Documentos do veículo</option><option>Outro</option></select></div>
+      <div><label class="text-xs text-slate-400">Data</label><input type="date" id="rem-date" class="input-f mt-1"></div>
+      <button onclick="saveReminder()" class="btn-primary w-full">Salvar</button>
+    </div>`);
+}
+
+async function saveReminder() {
+  if(allData.length>=999){showToast('Limite atingido','error');return;}
+  const text=document.getElementById('rem-text').value;
+  const date=document.getElementById('rem-date').value;
+  const r=await window.dataSdk.create({type:'reminder',reminder_text:text,reminder_date:date,reminder_done:false});
+  if(r.isOk){closeModal();showToast('Lembrete criado!');}else showToast('Erro','error');
+}
+
+async function toggleReminder(id) {
+  const rec=allData.find(r=>r.__backendId===id);
+  if(rec)await window.dataSdk.update({...rec,reminder_done:!rec.reminder_done});
+}
+
+function openReminderEditModal(r) {
+  showModal(`<h3 class="text-lg font-bold mb-4">🔔 Editar Lembrete</h3>
+    <div class="space-y-3">
+      <div><label class="text-xs text-slate-400">Descrição</label>
+        <select id="rem-text-edit" class="input-f mt-1">
+          <option value="Trocar óleo" ${r.reminder_text==='Trocar óleo'?'selected':''}>Trocar óleo</option>
+          <option value="Manutenção preventiva" ${r.reminder_text==='Manutenção preventiva'?'selected':''}>Manutenção preventiva</option>
+          <option value="Renovar seguro" ${r.reminder_text==='Renovar seguro'?'selected':''}>Renovar seguro</option>
+          <option value="Documentos do veículo" ${r.reminder_text==='Documentos do veículo'?'selected':''}>Documentos do veículo</option>
+          <option value="Outro" ${r.reminder_text==='Outro'?'selected':''}>Outro</option>
+        </select>
+      </div>
+      <div><label class="text-xs text-slate-400">Data</label><input type="date" id="rem-date-edit" class="input-f mt-1" value="${r.reminder_date||''}"></div>
+      <button onclick="saveReminderEdit('${r.__backendId}')" class="btn-primary w-full">Atualizar</button>
+    </div>`);
+}
+
+async function saveReminderEdit(id) {
+  const rec=allData.find(r=>r.__backendId===id);
+  if(!rec){showToast('Registro não encontrado','error');return;}
+  
+  const text=document.getElementById('rem-text-edit').value;
+  const date=document.getElementById('rem-date-edit').value;
+  
+  const r=await window.dataSdk.update({...rec,reminder_text:text,reminder_date:date});
+  if(r.isOk){closeModal();showToast('Lembrete atualizado!');}else showToast('Erro','error');
+}
+
+// ===== HISTORY =====
+let historyDeleteConfirm = null;
+
+function renderHistory() {
+  const all=[
+    ...byType('workday').map(r=>({...r,_type:'workday',_date:r.date,_icon:'🚗',_label:`Dia de trabalho • ${fmt(r.revenue)} • ${(r.km_end||0)-(r.km_start||0)}km`})),
+    ...byType('fuel').map(r=>({...r,_type:'fuel',_date:r.date,_icon:'⛽',_label:`Abastecimento • ${r.liters}L • ${fmt(r.value)}`})),
+    ...byType('expense').map(r=>({...r,_type:'expense',_date:r.date,_icon:'🧾',_label:`${r.category} • ${fmt(r.value)}`})),
+    ...byType('revenue').filter(r=>r.platform!=='Dia de trabalho').map(r=>({...r,_type:'revenue',_date:r.date,_icon:'💰',_label:`${r.platform} • ${fmt(r.value)}`})),
+    ...byType('maintenance').map(r=>({...r,_type:'maint',_date:r.date,_icon:'🔧',_label:`${r.maint_type} • ${fmt(r.value)}`})),
+  ].sort((a,b)=>new Date(b._date||0)-new Date(a._date||0));
+
+  return `<div class="fade-in p-4 space-y-4">
+    <div class="flex items-center gap-2">
+      <button onclick="navigate('more')" class="text-slate-400"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></button>
+      <h2 class="text-lg font-bold">📅 Histórico</h2>
+    </div>
+    ${all.length===0?'<div class="card-g text-center py-8 text-slate-400">Nenhum registro</div>':''}
+    <div class="relative pl-6">
+      <div class="absolute left-2 top-0 bottom-0 w-0.5 bg-slate-700"></div>
+      ${all.slice(0,50).map(r=>`<div class="relative mb-3">
+        <div class="absolute -left-4 w-3 h-3 rounded-full bg-slate-700 border-2 border-emerald-500" style="top:6px"></div>
+        <div class="card-g ml-2 transition-colors ${historyDeleteConfirm===r.__backendId?'border border-red-500/50 bg-red-500/5':'hover:bg-slate-800/50'}">
+          <div class="flex items-center gap-2">
+            <span>${r._icon}</span>
+            <div class="flex-1 cursor-pointer" onclick="viewHistoryDetail('${r.__backendId}','${r._type}')">
+              <p class="text-xs text-slate-400">${r._date||'--'}</p>
+              <p class="text-sm">${r._label}</p>
+            </div>
+            ${historyDeleteConfirm===r.__backendId?`
+            <div class="flex gap-2">
+              <button onclick="confirmHistoryDelete('${r.__backendId}')" class="text-xs font-bold text-red-400 bg-red-500/10 px-3 py-1 rounded hover:bg-red-500/20">Excluir</button>
+              <button onclick="cancelHistoryDelete()" class="text-xs text-slate-400 bg-slate-700/50 px-3 py-1 rounded hover:bg-slate-700">Cancelar</button>
+            </div>
+            `:` <button onclick="requestHistoryDelete('${r.__backendId}')" class="text-xs text-red-400 hover:text-red-300"><i data-lucide="trash-2" style="width:16px;height:16px"></i></button>`}
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function requestHistoryDelete(id) {
+  historyDeleteConfirm = id;
+  renderPage();
+}
+
+function cancelHistoryDelete() {
+  historyDeleteConfirm = null;
+  renderPage();
+}
+
+async function confirmHistoryDelete(id) {
+  const rec = allData.find(r => r.__backendId === id);
+  if(!rec) {
+    showToast('Registro não encontrado','error');
+    return;
+  }
+  
+  const r = await window.dataSdk.delete(rec);
+  historyDeleteConfirm = null;
+  
+  if(r.isOk) {
+    showToast('Registro excluído com sucesso!');
+  } else {
+    showToast('Erro ao excluir registro','error');
+  }
+}
+
+function viewHistoryDetail(recordId, recordType) {
+  const rec = allData.find(r => r.__backendId === recordId);
+  if(!rec) {
+    showToast('Registro não encontrado','error');
+    return;
+  }
+  
+  let detailHtml = '';
+  
+  if(recordType === 'fuel') {
+    const veh = byType('vehicle').find(v => v.vehicle_id === rec.vehicle_id);
+    const autonomy = rec.liters > 0 ? (rec.liters * 7).toFixed(1) : '--';
+    detailHtml = `<h3 class="text-lg font-bold mb-4">⛽ Detalhes do Abastecimento</h3>
+      <div class="space-y-3">
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Data do Abastecimento</p>
+          <p class="text-sm font-bold">${rec.date||'--'} ${rec.time?'às '+rec.time:''}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Veículo</p>
+          <p class="text-sm font-bold">${veh?.vehicle_name||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Combustível</p>
+          <p class="text-sm font-bold">${rec.fuel_type||'--'}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Litros</p>
+            <p class="text-sm font-bold text-emerald-500">${(rec.liters||0).toFixed(2)} L</p>
+          </div>
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Preço/L</p>
+            <p class="text-sm font-bold">${rec.price_per_liter?'R$ '+(rec.price_per_liter).toFixed(2):'-'}</p>
+          </div>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Valor Total</p>
+          <p class="text-sm font-bold text-red-400">${fmt(rec.value||0)}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">KM no Abastecimento</p>
+          <p class="text-sm font-bold">${(rec.km||0).toFixed(0)} km</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Autonomia Estimada</p>
+          <p class="text-sm font-bold text-blue-400">${autonomy} km</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Posto</p>
+          <p class="text-sm font-bold">${rec.station||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Tanque Cheio</p>
+          <p class="text-sm font-bold">${rec.full_tank?'✅ Sim':'❌ Não'}</p>
+        </div>
+      </div>`;
+  } 
+  else if(recordType === 'workday') {
+    const veh = byType('vehicle').find(v => v.vehicle_id === rec.vehicle_id);
+    const kmDriven = (rec.km_end||0) - (rec.km_start||0);
+    const startTime = rec.start_time ? new Date(rec.start_time).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '--:--';
+    const endTime = rec.end_time ? new Date(rec.end_time).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '--:--';
+    const timeInMs = rec.end_time && rec.start_time ? new Date(rec.end_time) - new Date(rec.start_time) : 0;
+    const hours = Math.floor(timeInMs / 3600000);
+    const minutes = Math.floor((timeInMs % 3600000) / 60000);
+    
+    // Calculate combustivel_gasto correctly from consumo_veiculo (km/L)
+    const consumoVeiculo = rec.consumo_veiculo || 7;
+    const combustivelGasto = kmDriven > 0 ? (kmDriven / consumoVeiculo) : 0;
+    
+    // Calculate maintenance cost
+    const taxaManutencao = veh?.manutencao_taxa_km || 0;
+    const custoManutencaoDia = kmDriven > 0 && taxaManutencao > 0 ? (kmDriven * taxaManutencao) : 0;
+    
+    const lucroLiquido = (rec.revenue||0) - (rec.expenses||0) - custoManutencaoDia;
+    
+    detailHtml = `<h3 class="text-lg font-bold mb-4">🚗 Detalhes do Dia de Trabalho</h3>
+      <div class="space-y-3">
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Data</p>
+          <p class="text-sm font-bold">${rec.date||'--'}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Início</p>
+            <p class="text-sm font-bold">${startTime}</p>
+          </div>
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Término</p>
+            <p class="text-sm font-bold">${endTime}</p>
+          </div>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Tempo Total Trabalhado</p>
+          <p class="text-sm font-bold">${hours}h ${minutes}m</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card-g">
+            <p class="text-xs text-slate-400">KM Inicial</p>
+            <p class="text-sm font-bold">${(rec.km_start||0).toFixed(0)} km</p>
+          </div>
+          <div class="card-g">
+            <p class="text-xs text-slate-400">KM Final</p>
+            <p class="text-sm font-bold">${(rec.km_end||0).toFixed(0)} km</p>
+          </div>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Total de KM Percorridos</p>
+          <p class="text-sm font-bold text-emerald-500">${kmDriven.toFixed(1)} km</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Veículo</p>
+          <p class="text-sm font-bold">${veh?.vehicle_name||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Consumo Médio do Veículo</p>
+          <p class="text-sm font-bold">${consumoVeiculo.toFixed(1)} km/L</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">💧 Combustível Gasto</p>
+          <p class="text-sm font-bold text-orange-400">${combustivelGasto.toFixed(2)} L</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Faturamento</p>
+          <p class="text-sm font-bold text-emerald-500">${fmt(rec.revenue||0)}</p>
+        </div>
+        <div class="card-g" style="border-left:3px solid #ef4444;background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(239,68,68,.05))">
+          <p class="text-xs text-slate-400">💰 Custo com Combustível</p>
+          <p class="text-sm font-bold text-red-400">${fmt(rec.custo_combustivel||0)}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Outras Despesas</p>
+          <p class="text-sm font-bold text-red-400">${fmt(rec.expenses||0)}</p>
+        </div>
+        <div class="card-g" style="border-left:3px solid #ff8c00;background:linear-gradient(135deg,rgba(255,140,0,.1),rgba(255,140,0,.05))">
+          <p class="text-xs text-slate-400">🔧 Custo de Manutenção</p>
+          <p class="text-sm font-bold text-orange-500">${custoManutencaoDia > 0 ? fmt(custoManutencaoDia) : (taxaManutencao > 0 ? 'R$ 0,00' : 'Não definido')}</p>
+          ${taxaManutencao > 0 ? `<p class="text-xs text-slate-500 mt-1">${kmDriven.toFixed(1)} km × R$ ${taxaManutencao.toFixed(2)}/km</p>` : ''}
+        </div>
+        <div class="card-g" style="border-left:3px solid #10b981;background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(16,185,129,.05))">
+          <p class="text-xs text-slate-400">Lucro Líquido Estimado</p>
+          <p class="text-sm font-bold ${lucroLiquido>=0?'text-emerald-500':'text-red-400'}">${fmt(lucroLiquido)}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Status</p>
+          <p class="text-sm font-bold">${rec.status==='active'?'🔄 Em andamento':'✅ Finalizado'}</p>
+        </div>
+      </div>`;
+  }
+  else if(recordType === 'trip') {
+    const veh = byType('vehicle').find(v => v.vehicle_id === rec.vehicle_id);
+    const startTime = new Date(rec.data_hora_inicio).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const endTime = new Date(rec.data_hora_final).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const timeInMs = new Date(rec.data_hora_final) - new Date(rec.data_hora_inicio);
+    const hours = Math.floor(timeInMs / 3600000);
+    const minutes = Math.floor((timeInMs % 3600000) / 60000);
+    
+    detailHtml = `<h3 class="text-lg font-bold mb-4">🗺️ Detalhes da Viagem</h3>
+      <div class="space-y-3">
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Local de Origem → Destino</p>
+          <p class="text-sm font-bold">${rec.local_origem||'--'} → ${rec.local_destino||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Data</p>
+          <p class="text-sm font-bold">${new Date(rec.data_hora_inicio).toLocaleDateString('pt-BR')}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Início</p>
+            <p class="text-sm font-bold">${startTime}</p>
+          </div>
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Término</p>
+            <p class="text-sm font-bold">${endTime}</p>
+          </div>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Tempo Total</p>
+          <p class="text-sm font-bold">${hours}h ${minutes}m</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card-g">
+            <p class="text-xs text-slate-400">KM Inicial</p>
+            <p class="text-sm font-bold">${(rec.km_inicial||0).toFixed(0)} km</p>
+          </div>
+          <div class="card-g">
+            <p class="text-xs text-slate-400">KM Final</p>
+            <p class="text-sm font-bold">${(rec.km_final||0).toFixed(0)} km</p>
+          </div>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Distância Percorrida</p>
+          <p class="text-sm font-bold text-emerald-500">${(rec.distancia_percorrida||0).toFixed(1)} km</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Consumo Estimado</p>
+            <p class="text-sm font-bold">${(rec.consumo_medio||0).toFixed(2)} L</p>
+          </div>
+          <div class="card-g">
+            <p class="text-xs text-slate-400">Preço/Litro</p>
+            <p class="text-sm font-bold">R$ ${(rec.preco_por_litro||6.00).toFixed(2).replace('.',',')}</p>
+          </div>
+        </div>
+        <div class="card-g" style="border-left:3px solid #ef4444;background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(239,68,68,.05))">
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="text-xs text-slate-400">💰 Custo Combustível</p>
+              <p class="text-sm font-bold text-red-400">${fmt(rec.custo_combustivel||0)}</p>
+            </div>
+            <button onclick="editTripFuelCost('${rec.__backendId}',${rec.custo_combustivel||0},${rec.preco_por_litro||6.00},${rec.consumo_medio||0})" class="text-xs text-emerald-400 hover:text-emerald-300 font-bold">✏️ Editar</button>
+          </div>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Veículo</p>
+          <p class="text-sm font-bold">${veh?.vehicle_name||'--'}</p>
+        </div>
+      </div>`;
+  }
+  else if(recordType === 'maint') {
+    const veh = byType('vehicle').find(v => v.vehicle_id === rec.vehicle_id);
+    let oilDetails = '';
+    
+    if(rec.maint_type === 'Óleo' && rec.km_ultima_troca && rec.vida_util_oleo_km) {
+      const currentKm = veh?.km || rec.km_ultima_troca;
+      const kmRestantes = (rec.km_proxima_troca || rec.km_ultima_troca + rec.vida_util_oleo_km) - currentKm;
+      
+      oilDetails = `
+        <div class="card-g">
+          <p class="text-xs text-slate-400">KM da Troca</p>
+          <p class="text-sm font-bold">${(rec.km_ultima_troca||0).toFixed(0)} km</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Vida Útil do Óleo</p>
+          <p class="text-sm font-bold">${(rec.vida_util_oleo_km||0).toFixed(0)} km</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">KM Previsto Próxima Troca</p>
+          <p class="text-sm font-bold text-blue-400">${((rec.km_ultima_troca||0)+(rec.vida_util_oleo_km||0)).toFixed(0)} km</p>
+        </div>
+        <div class="card-g" style="border-left:3px solid ${kmRestantes<=0?'#ef4444':kmRestantes<=100?'#ef4444':kmRestantes<=200?'#f59e0b':'#10b981'}">
+          <p class="text-xs text-slate-400">KM Restantes até Próxima Troca</p>
+          <p class="text-sm font-bold" style="color:${kmRestantes<=0?'#ef4444':kmRestantes<=100?'#ef4444':kmRestantes<=200?'#f59e0b':'#10b981'}">${Math.max(0,kmRestantes).toFixed(0)} km ${kmRestantes<=0?'⚠️ ATRASADA':''}${kmRestantes>0&&kmRestantes<=100?'🔴 URGENTE':''}</p>
+        </div>
+      `;
+    }
+    
+    detailHtml = `<h3 class="text-lg font-bold mb-4">🔧 Detalhes da Manutenção</h3>
+      <div class="space-y-3">
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Tipo de Manutenção</p>
+          <p class="text-sm font-bold">${rec.maint_type||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Data</p>
+          <p class="text-sm font-bold">${rec.date||'--'} ${rec.time?'às '+rec.time:''}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Veículo</p>
+          <p class="text-sm font-bold">${veh?.vehicle_name||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">KM do Veículo</p>
+          <p class="text-sm font-bold">${(rec.maint_km||0).toFixed(0)} km</p>
+        </div>
+        ${oilDetails}
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Valor Gasto</p>
+          <p class="text-sm font-bold text-red-400">${fmt(rec.value||0)}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Descrição</p>
+          <p class="text-sm font-bold">${rec.description||'--'}</p>
+        </div>
+      </div>`;
+  }
+  else if(recordType === 'expense') {
+    detailHtml = `<h3 class="text-lg font-bold mb-4">🧾 Detalhes da Despesa</h3>
+      <div class="space-y-3">
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Categoria</p>
+          <p class="text-sm font-bold">${rec.category||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Data</p>
+          <p class="text-sm font-bold">${rec.date||'--'} ${rec.time?'às '+rec.time:''}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Valor</p>
+          <p class="text-sm font-bold text-red-400">${fmt(rec.value||0)}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Descrição</p>
+          <p class="text-sm font-bold">${rec.description||'--'}</p>
+        </div>
+      </div>`;
+  }
+  else if(recordType === 'revenue') {
+    detailHtml = `<h3 class="text-lg font-bold mb-4">💰 Detalhes da Receita</h3>
+      <div class="space-y-3">
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Plataforma</p>
+          <p class="text-sm font-bold">${rec.platform||'--'}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Data</p>
+          <p class="text-sm font-bold">${rec.date||'--'} ${rec.time?'às '+rec.time:''}</p>
+        </div>
+        <div class="card-g">
+          <p class="text-xs text-slate-400">Valor</p>
+          <p class="text-sm font-bold text-emerald-500">${fmt(rec.value||0)}</p>
+        </div>
+        ${rec.km>0?`<div class="card-g">
+          <p class="text-xs text-slate-400">KM Rodados</p>
+          <p class="text-sm font-bold">${(rec.km||0).toFixed(1)} km</p>
+        </div>`:''}
+        ${rec.hours>0?`<div class="card-g">
+          <p class="text-xs text-slate-400">Horas Trabalhadas</p>
+          <p class="text-sm font-bold">${(rec.hours||0).toFixed(1)} h</p>
+        </div>`:''}
+        ${rec.km>0?`<div class="card-g">
+          <p class="text-xs text-slate-400">Ganho por KM</p>
+          <p class="text-sm font-bold text-emerald-500">R$ ${((rec.value||0)/(rec.km||1)).toFixed(2)}/km</p>
+        </div>`:''}
+        ${rec.hours>0?`<div class="card-g">
+          <p class="text-xs text-slate-400">Ganho por Hora</p>
+          <p class="text-sm font-bold text-emerald-500">R$ ${((rec.value||0)/(rec.hours||1)).toFixed(2)}/h</p>
+        </div>`:''}
+      </div>`;
+  }
+  else {
+    detailHtml = `<h3 class="text-lg font-bold mb-4">📋 Detalhes do Registro</h3>
+      <div class="space-y-3">
+        ${Object.entries(rec).filter(([k])=>!k.startsWith('_')).map(([k,v])=>{
+          if(k==='__backendId')return '';
+          const label = k.replace(/_/g,' ').charAt(0).toUpperCase()+k.slice(1);
+          const displayVal = typeof v==='boolean'?v?'✅ Sim':'❌ Não':v||'--';
+          return `<div class="card-g"><p class="text-xs text-slate-400">${label}</p><p class="text-sm font-bold">${displayVal}</p></div>`;
+        }).join('')}
+      </div>`;
+  }
+  
+  showModal(detailHtml + `<button onclick="closeModal()" class="btn-secondary w-full mt-4">Fechar</button>`);
+}
+
+// ===== DELETE =====
+let deleteConfirmId=null;
+async function deleteRecord(id, type) {
+  const rec=allData.find(r=>r.__backendId===id);
+  if(!rec)return;
+  if(deleteConfirmId===id){
+    const r=await window.dataSdk.delete(rec);
+    if(r.isOk)showToast('Removido!');else showToast('Erro','error');
+    deleteConfirmId=null;
+  }else{
+    deleteConfirmId=id;
+    showToast('Clique novamente para confirmar a remoção','error');
+    setTimeout(()=>{deleteConfirmId=null;},3000);
+  }
+}
+
+// ===== PAGE EVENTS =====
+function setupPageEvents() {}
+
+// ===== SDK INIT =====
+const dataHandler = {
+  onDataChanged(data) {
+    allData = data;
+    renderPage();
+  }
+};
+
+(async function init() {
+  // Ensure DOM is ready
+  if(document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+    return;
+  }
+  
+  // Verify critical elements exist
+  if(!document.getElementById('app') || !document.getElementById('page-container')) {
+    console.error('Critical DOM elements missing');
+    return;
+  }
+  
+  // Recover user session
+  try {
+    const savedUser = localStorage.getItem(USER_STORAGE_KEY);
+    if(savedUser) {
+      currentUser = JSON.parse(savedUser);
+    }
+  } catch(e) {
+    console.error('Erro ao recuperar sessão:', e);
+  }
+  
+  // Element SDK
+  if(window.elementSdk) {
+    try{
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          try{
+            const body = document.body;
+            const mc = document.getElementById('main-content');
+            if(body) body.style.background = config.bg_color || defaultConfig.bg_color;
+            if(mc) mc.style.background = config.bg_color || defaultConfig.bg_color;
+            renderPage();
+          }catch(e){console.error('Config change error:',e);}
+        },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {get:()=>config.bg_color||defaultConfig.bg_color,set:v=>{config.bg_color=v;window.elementSdk.setConfig({bg_color:v})}},
+          {get:()=>config.surface_color||defaultConfig.surface_color,set:v=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})}},
+          {get:()=>config.text_color||defaultConfig.text_color,set:v=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+          {get:()=>config.primary_color||defaultConfig.primary_color,set:v=>{config.primary_color=v;window.elementSdk.setConfig({primary_color:v})}},
+          {get:()=>config.secondary_color||defaultConfig.secondary_color,set:v=>{config.secondary_color=v;window.elementSdk.setConfig({secondary_color:v})}},
+        ],
+        borderables:[],
+        fontEditable:{get:()=>config.font_family||'Outfit',set:v=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})}},
+        fontSizeable:{get:()=>config.font_size||14,set:v=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})}},
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['app_title', config.app_title || defaultConfig.app_title],
+        ['dashboard_greeting', config.dashboard_greeting || defaultConfig.dashboard_greeting],
+      ])
+    });
+    }catch(e){console.error('ElementSDK init error:',e);}
+  }
+
+  // Data SDK
+  try{
+    const r = await window.dataSdk.init(dataHandler);
+    if(!r.isOk) console.error('Data SDK init failed:', r.error);
+  }catch(e){
+    console.error('Data SDK init error:', e);
+    // Continue even if Data SDK fails - app should still render
+  }
+  
+  // Recover active trip if exists
+  try {
+    recoverActiveTrip();
+  } catch(e) {
+    console.error('Erro ao recuperar viagem ativa:', e);
+  }
+  
+  // Handle page visibility to save trip state when app goes to background
+  document.addEventListener('visibilitychange', () => {
+    try {
+      if(document.hidden && activeTrip) {
+        autoSaveTrip();
+      }
+    } catch(e) {
+      console.error('Erro ao salvar viagem ao minimizar:', e);
+    }
+  });
+  
+  // Handle beforeunload to save state when closing
+  window.addEventListener('beforeunload', () => {
+    try {
+      if(activeTrip) {
+        autoSaveTrip();
+      }
+    } catch(e) {
+      console.error('Erro ao salvar viagem ao fechar:', e);
+    }
+  });
+  
+  // Initial render - wrapped in try/catch
+  try{
+    renderPage();
+  }catch(e){
+    console.error('Initial render error:', e);
+    const c = document.getElementById('page-container');
+    if(c) c.innerHTML = '<div class="card-g text-center p-8"><p class="text-red-400">Erro ao inicializar aplicativo</p></div>';
+  }
+})();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f816ca966e9280c',t:'MTc3ODE2OTQ4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
